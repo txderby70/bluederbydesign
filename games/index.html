@@ -142,12 +142,17 @@ td{background:#2a3b7a}
 .score{display:flex;gap:26px;font-size:20px;align-items:center;padding:8px 0}.score span{display:flex;gap:5px}.score i{width:20px;height:20px;border-radius:50%;background:#e3d9c0}.score .a i.on{background:#c23b34}.score .b i.on{background:#1f63b5}
 #board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:min(94vw,54vh,460px);aspect-ratio:1}#board button{background:#e4ecef;color:var(--ink);border-radius:12px;padding:0;font-size:clamp(14px,2.3vh,21px);min-height:0}#board .sel{background:var(--gold)}#board .a{background:#c23b34;color:#fff}#board .b{background:#1f63b5;color:#fff}#board .win{outline:4px solid var(--gold);outline-offset:-4px}
 #duo.flat .side{flex:1 1 0}#duo.flat #dmid{padding:10px}#duo.flat .picks{grid-template-columns:repeat(4,minmax(0,1fr))}
+#duo .play{display:block;padding:0;position:relative;overflow:hidden}.play canvas{display:block;width:100%;height:100%;touch-action:none}.sea{position:absolute;inset:0}
+.dh{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding:6px 12px;font-size:17px;font-weight:800;line-height:1.35;pointer-events:none;background:#0b144099}.dh.ask span{font:400 25px/1.1 'Titan One','Trebuchet MS',sans-serif;color:#ffe14d}@media(max-width:360px){.dh{font-size:15px}.score i{width:15px;height:15px}}.dt:empty{display:none}.dt{position:absolute;left:8px;right:8px;bottom:34px;width:fit-content;margin:auto;padding:1px 10px;border-radius:9px;background:#0b1440b0;font-weight:800;pointer-events:none;z-index:2}
+.keys{position:absolute;left:0;right:0;bottom:6px;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none;z-index:2}.keys kbd{font:800 14px Nunito,sans-serif;justify-self:center;background:#0b1440b0;border-radius:7px;padding:2px 9px}
+.tbar{width:min(56vw,320px);margin:9px 0;height:16px}.tbar i{background:#f0a51e;transition:none}.picks.tunes{grid-template-columns:minmax(0,1fr)!important}.tunes button{font-size:18px;display:flex;justify-content:space-between;align-items:center;gap:8px}.tunes span{font-size:15px}
+#board.deal{grid-template-columns:repeat(4,minmax(0,1fr));aspect-ratio:4/3;width:min(94vw,66vh,520px)}.deal button{display:grid;place-items:center;overflow:hidden}#board.deal button:not(.a,.b,.sel){background:#8b5cf0}.deal svg{width:56%}
 #dquit{position:absolute;right:8px;top:50%;translate:0 -50%;background:#fff;color:var(--ink);border-radius:12px;padding:4px 12px;font-size:14px;z-index:2;border:2px solid var(--ink)}#duo.flat #dquit{top:8px;translate:none}
 #dend{position:absolute;inset:0;background:#0b1440d9;display:grid;place-items:center;padding:16px;z-index:3}#dend[hidden]{display:none}#dend>div{background:#fff;color:var(--ink);border-radius:28px;padding:24px;max-width:420px;display:grid;gap:12px;justify-items:center;text-align:center}#dpic svg{width:140px}#dend .alt{background:#d9eef2}
 #duo button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 @media(max-width:640px){.stalls2{grid-template-columns:minmax(0,1fr)}}
 @media(max-aspect-ratio:1/1){#duo:not(.flat) #dmid{padding-right:88px}#rope{width:min(100%,520px)}.score{gap:18px}.score span{gap:4px}}
-@media(min-aspect-ratio:1/1){#duo{flex-direction:row}#dA{rotate:none}#duo.flat .picks,.picks{grid-template-columns:repeat(2,minmax(0,1fr))}#dmid{max-width:46vw}#rope{width:min(38vw,460px)}#board{width:min(44vw,86vh,520px)}#dquit{top:auto!important;bottom:10px;right:50%;translate:50% 0!important}#duo.flat #dquit{right:8px;translate:none!important}}
+@media(min-aspect-ratio:1/1){#duo{flex-direction:row}#dA{rotate:none}#duo.flat .picks,.picks{grid-template-columns:repeat(2,minmax(0,1fr))}#dmid{max-width:46vw}#rope{width:min(38vw,460px)}#board{width:min(46vw - 24px,86vh,520px)}#board.deal{width:min(46vw - 24px,110vh,560px)}.tbar{width:84px}#duo:not(.flat) #dmid{min-width:108px}#dquit{top:auto!important;bottom:10px;right:50%;translate:50% 0!important}#duo.flat #dquit{right:8px;translate:none!important}}
 #mini{width:clamp(116px,24vw,180px);border:4px solid #fff;border-radius:14px;box-shadow:0 4px 0 #10244a55;pointer-events:none}
 #act{position:absolute;right:16px;bottom:22px}
 #toast{position:absolute;top:26%;left:16px;right:16px;text-align:center;font-size:clamp(28px,6vw,46px);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;opacity:0;pointer-events:none}
@@ -789,12 +794,16 @@ function finish(lost){
  These are just for fun: they leave the fact map, shells and Reef Pass alone, as we cannot tell who is answering. */
 let duoSet='mid';
 const duoGames={
+ pop:{name:'Bubble Pop',about:'You both get the same bubbles. Pop the ones in the times table. Most pops in 45 seconds wins.',bg:'#3fb8c6',vb:'0 0 100 92',art:()=>games.pop.art()},
+ match:{name:'Shell Match',about:'Take turns turning over two cards. Find a match and you go again. Most pairs wins.',bg:'#ff8fc0',vb:'0 14 100 72',art:()=>games.match.art()},
+ dash:{name:'Urchin Dash',about:'Race for pearls! An urchin costs you two. Most pearls in 45 seconds wins.',bg:'#1f6fa8',vb:'0 0 100 92',art:()=>games.dash.art().replace('<svg ','<svg width="120" height="120" ')},
+ beat:{name:'Reef Beat Battle',about:'Sing in turns by hitting the arrows in time, then both answer the fact. Most points wins, and wild tapping costs points.',bg:'#6a3aa0',vb:'0 8 100 80',art:()=>games.beat.art()},
  tug:{name:'Tug of War',about:'Answer faster than your friend to pull the rope to your side.',bg:'#ffb14a',art:()=>`<path d="M6 50H94" stroke="#8f5f2e" stroke-width="7"/><rect x="43" y="32" width="14" height="36" rx="5" fill="#ffd23f" stroke="${INK}" stroke-width="3"/><circle cx="14" cy="50" r="12" fill="#c23b34" stroke="${INK}" stroke-width="3"/><circle cx="86" cy="50" r="12" fill="#1f63b5" stroke="${INK}" stroke-width="3"/>`},
  snatch:{name:'Shell Snatch',about:'Is the fact right? Be first to grab the shell. Grab a wrong one and you lose a shell.',bg:'#8b5cf0',art:()=>`<text x="50" y="58" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">6 × 7 = 42</text>`+star(20,28,9,'#ffd23f')+star(82,74,9,'#ffd23f')},
  four:{name:'Four in a Row',about:'Take turns. Answer a square’s fact to claim it, and line up four before your friend does.',bg:'#3fb8c6',art:()=>range(9).map(i=>`<rect x="${20+i%3*21}" y="${17+Math.floor(i/3)*21}" width="18" height="18" rx="4" fill="${i%4===0?'#c23b34':i===1||i===5?'#1f63b5':'#fff'}" stroke="${INK}" stroke-width="2"/>`).join('')}};
 function duoStalls(){
  for(const b of document.querySelectorAll('[data-dset]'))b.setAttribute('aria-pressed',b.dataset.dset===duoSet);
- $('duos').innerHTML=Object.entries(duoGames).map(([k,g])=>`<div class="stall"><svg viewBox="0 10 100 76" preserveAspectRatio="xMidYMid meet" style="background:${g.bg}" aria-hidden="true">${g.art()}</svg><div><h3 class="num">${g.name}</h3><p>${g.about}</p><button class="go" data-duo="${k}">Play</button></div></div>`).join('');
+ $('duos').innerHTML=Object.entries(duoGames).map(([k,g])=>`<div class="stall"><svg viewBox="${g.vb||'0 10 100 76'}" preserveAspectRatio="xMidYMid meet" style="background:${g.bg}" aria-hidden="true">${g.art()}</svg><div><h3 class="num">${g.name}</h3><p>${g.about}</p><button class="go" data-duo="${k}">Play</button></div></div>`).join('');
 }
 const duoFact=()=>{const [lo,hi]=NET.sets[duoSet];let a,b;do{a=lo+R(hi-lo+1);b=lo+R(hi-lo+1)}while(Math.min(a,b)<2&&Math.random()<.7);return [a,b]};
 // the answer and three believable wrong ones
@@ -803,11 +812,11 @@ const duoName={A:'Red',B:'Blue'},duoOther=p=>p==='A'?'B':'A',sideOf=p=>$('d'+p);
 const duoWait=(d,ms,f)=>setTimeout(()=>{if(duoNow===d&&!d.over)f()},ms);
 const picksHtml=(l,keys)=>`<div class="picks">${l.map((v,i)=>`<button class="num" data-v="${v}">${v}${keys?`<small>${keys[i]} key</small>`:''}</button>`).join('')}</div>`;
 function duoPlay(k){
- const d=duoNow={k,over:false,go:false};show('duo');$('duo').className=k==='four'?'flat':'';$('dend').hidden=true;
- ({tug:duoTug,snatch:duoSnatch,four:duoFour})[k](d);
+ const d=duoNow={k,over:false,go:false};show('duo');$('duo').className=k==='four'||k==='match'?'flat':'';for(const p of 'AB')sideOf(p).className='side';$('dend').hidden=true;
+ ({tug:duoTug,snatch:duoSnatch,four:duoFour,pop:duoPop,match:duoMatch,dash:duoDash,beat:duoBeat})[k](d);
 }
 // count both players in, then start
-function duoCount(d,then,n=3){if(n){for(const p of 'AB')sideOf(p).innerHTML=`<div class="ds">${duoName[p]}, get ready!</div><div class="dq num">${n}</div>`;beep([440]);duoWait(d,800,()=>duoCount(d,then,n-1))}else{beep([660,880]);d.go=true;then()}}
+function duoCount(d,then,n=3){if(n){for(const p of 'AB')sideOf(p).innerHTML=`<div class="ds">${duoName[p]}, get ready!</div><div class="dq num">${n}</div><div class="ds">${d.tip?.[p]||''}</div>`;beep([440]);duoWait(d,800,()=>duoCount(d,then,n-1))}else{beep([660,880]);d.go=true;then()}}
 function duoEnd(d,p,text){
  if(d.over)return;d.over=true;beep([523,659,784,1047]);
  setTimeout(()=>{if(duoNow!==d)return;$('dpic').innerHTML=p==='B'?pic('b'):p==='A'?pic(3):'';$('dt').textContent=p?`${duoName[p]} wins!`:'It is a tie!';$('dd').textContent=text;$('dend').hidden=false;$('dagain').focus({preventScroll:true})},900);
@@ -856,12 +865,138 @@ function duoFour(d){
  };
  draw2();sides();
 }
+/* two player versions of the arcade games: both sides always get the same bubbles, pearls and songs */
+const duoKeys={A:'1234',B:'7890'},hasKeys=matchMedia('(hover:hover) and (pointer:fine)').matches,keyTip=p=>hasKeys?` Keys: ${[...duoKeys[p]].join(' ')}`:'';
+const turned=e=>getComputedStyle(e.closest('.side')).rotate==='180deg';
+function duoLoop(d,fn){let last=performance.now();const go=t=>{if(duoNow!==d||d.over)return;const q=Math.min(.05,Math.max(0,(t-last)/1000));last=t;fn(q,t);requestAnimationFrame(go)};requestAnimationFrame(go)}
+function duoArena(inner){
+ $('dmid').innerHTML='<span class="bar tbar"><i style="width:100%"></i></span>';
+ for(const p of 'AB'){sideOf(p).className='side play';sideOf(p).innerHTML=`<div class="dh"><b class="num"></b><span></span></div>${inner(p)}`}
+}
+const setText=(e,t)=>{if(e.textContent!==t)e.textContent=t};
+const duoHud=(got,note)=>{for(const p of 'AB'){const h=sideOf(p).querySelector('.dh');if(!h)continue;setText(h.children[0],`You ${got[p]}, ${duoName[duoOther(p)]} ${got[duoOther(p)]}`);setText(h.children[1],typeof note==='string'?note:note[p])}};
+const duoBest=got=>got.A>got.B?'A':got.B>got.A?'B':'',tbar=v=>{const i=$('dmid').querySelector('i');if(i)i.style.width=Math.max(0,Math.min(100,v))+'%'};
+function sizeTo(c){const w=c.clientWidth,h=c.clientHeight,r=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return [g,w,h]}
+function duoPop(d){
+ const [lo,hi]=NET.sets[duoSet],low=Math.max(2,lo),n=low+R(hi-low+1),got={A:0,B:0},list={A:[],B:[]};let time=45,wait=0,lane=0,run=0;
+ d.tip={A:`Pop the ${n} times table.${keyTip('A')}`,B:`Pop the ${n} times table.${keyTip('B')}`};
+ const hud=()=>duoHud(got,`${n} times table, ${Math.max(0,Math.ceil(time))} s`);
+ const pop=(p,b)=>{
+  if(d.over||b.done)return;b.done=1;const hit=b.v%n===0;got[p]=Math.max(0,got[p]+(hit?1:-1));beep(hit?(p==='A'?[660,880]:[740,988]):[200,150],hit?'sine':'triangle');
+  setText(sideOf(p).querySelector('.dt'),hit?`${n} × ${b.v/n} = ${b.v}`:`${b.v} is not in the ${n} times table`);b.e.classList.add(hit?'yes':'no');hud();setTimeout(()=>{b.y=-9},220);
+ };
+ const add=()=>{
+  let yes=Math.random()<.5;if(run>=2)yes=true;run=yes?0:run+1;let v=n*(1+R(TOP));if(!yes)do v=2+R(n*12);while(v%n===0);
+  lane=(lane+1+R(3))%4;const k=.86+Math.random()*.14;
+  for(const p of 'AB'){const e=document.createElement('button');e.className='bb num';e.tabIndex=-1;e.textContent=v;const b={e,v,lane,k,y:1.15};e.onpointerdown=()=>pop(p,b);sideOf(p).querySelector('.sea').append(e);list[p].push(b)}
+ };
+ duoCount(d,()=>{
+  duoArena(p=>`<div class="sea"></div><p class="dt"></p>${hasKeys?`<div class="keys">${[...duoKeys[p]].map(k=>`<kbd>${k}</kbd>`).join('')}</div>`:''}`);hud();
+  duoLoop(d,(q,t)=>{
+   time-=q;wait-=q;if(wait<=0){add();wait=.72}
+   for(const p of 'AB'){const sea=sideOf(p).querySelector('.sea'),w=sea.clientWidth,h=sea.clientHeight,z0=Math.min(78,w/4-4);
+    list[p]=list[p].filter(b=>{if(!b.done)b.y-=q/(4.4-(45-time)*.03);const z=z0*b.k;b.e.style.setProperty('--z',z+'px');b.e.style.fontSize=z*.36+'px';b.e.style.transform=`translate(${(b.lane+.5)*w/4-z/2+(calm?0:Math.sin(t/600+b.lane)*2)}px,${b.y*h-z/2}px)`;if(b.y<-.2){b.e.remove();return false}return true})}
+   tbar(time/45*100);hud();if(time<=0)duoEnd(d,duoBest(got),`Red popped ${got.A} and Blue popped ${got.B}.`);
+  });
+ });
+ d.key=k=>{for(const p of 'AB'){const l=duoKeys[p].indexOf(k);if(l<0||!d.go)continue;const b=list[p].filter(b=>b.lane===l&&!b.done&&b.y<1.05&&b.y>-.1).sort((x,y)=>x.y-y.y)[0];if(b)pop(p,b)}};
+}
+function duoMatch(d){
+ const facts=[],seen=new Set();while(facts.length<6){const f=duoFact(),v=f[0]*f[1];if(!seen.has(v)){seen.add(v);facts.push(f)}}
+ const cards=shuffle(facts.flatMap(([a,b])=>[{v:a*b,t:`${a} × ${b}`},{v:a*b,t:String(a*b)}])),back=svg(scenery.shell(),'8 8 84 86'),got={A:0,B:0};let turn=Math.random()<.5?'A':'B',open=[],busy=false;d.go=true;
+ $('dmid').innerHTML='<div id="board" class="deal">'+cards.map((c,i)=>`<button class="num" data-cell="${i}"></button>`).join('')+'</div>';
+ const face=(i,c)=>{const e=$('board').children[i];e.className='num '+c;e.innerHTML=c?cards[i].t:back;e.setAttribute('aria-label',c?cards[i].t:`Card ${i+1}, face down`)};cards.forEach((c,i)=>face(i,''));
+ const sides=(msg='')=>{for(const p of 'AB'){const me=p===turn;sideOf(p).className='side'+(me?'':' off');sideOf(p).innerHTML=`<div class="dq num">${duoName[p]}: ${got[p]}</div><div class="ds">${me?msg||'Your turn. Turn over two cards!':'Wait for your turn.'}</div>`}};
+ sides();
+ d.cell=i=>{
+  if(d.over||busy||cards[i].o||open.includes(i))return;face(i,'sel');open.push(i);beep([520]);if(open.length<2)return;
+  const [x,y]=open;open=[];
+  if(cards[x].v===cards[y].v){cards[x].o=cards[y].o=turn;got[turn]++;face(x,turn.toLowerCase());face(y,turn.toLowerCase());beep([660,880]);sides('A match! Go again.');if(got.A+got.B===6)duoEnd(d,duoBest(got),`Red found ${got.A} and Blue found ${got.B}.`)}
+  else{busy=true;sides('Not a match.');duoWait(d,1500,()=>{face(x,'');face(y,'');busy=false;turn=duoOther(turn);sides()})}
+ };
+}
+function duoDash(d){
+ const got={A:0,B:0},me={A:{y:.5,want:null,safe:1.5,hit:new Set()},B:{y:.5,want:null,safe:1.5,hit:new Set()}},held=new Set(),keys={A:['w','s'],B:['arrowup','arrowdown']},plain={hue:0,hat:'none',eyes:'none'};
+ const art={A:stamp('duo3',()=>dress('3',plain,'-26 -46 172 172')),B:stamp('duob',()=>dress('b',plain,'-26 -46 172 172'))},bad=prop('urchin:');let time=45,wu=1.4,wp=.5,row=.5,objs=[],id=0;
+ d.tip={A:'Slide your finger up and down.',B:'Slide your finger up and down.'};if(hasKeys)d.tip={A:'Keys: W is up, S is down.',B:'Keys: up and down arrows.'};
+ const hud=()=>duoHud(got,`${Math.max(0,Math.ceil(time))} s`);
+ d.key=k=>held.add(k);d.keyup=k=>{if(k)held.delete(k);else held.clear()};
+ duoCount(d,()=>{
+  duoArena(()=>'<canvas></canvas>');hud();
+  for(const p of 'AB'){const c=sideOf(p).querySelector('canvas'),aim=e=>{const b=c.getBoundingClientRect(),v=(e.clientY-b.top)/b.height;me[p].want=turned(c)?1-v:v};
+   c.onpointerdown=e=>{aim(e);try{c.setPointerCapture(e.pointerId)}catch(x){}};c.onpointermove=e=>{if(e.buttons)aim(e)}}
+  // x runs from 1 at the right edge to 0 at the left, so both sides see the very same course
+  duoLoop(d,(q,t)=>{
+   time-=q;wu-=q;wp-=q;const speed=.42+Math.min(.3,(45-time)*.008);
+   if(wu<=0){objs.push({id:++id,bad:1,x:1.15,y:.14+Math.random()*.74,a:R(6)});wu=Math.max(.75,1.35-(45-time)*.014)}
+   if(wp<=0){row=Math.max(.2,Math.min(.86,row+(Math.random()-.5)*.4));objs.push({id:++id,x:1.1,y:row});wp=.5}
+   for(const o of objs)o.x-=speed*(o.bad?1.1:1)*q;objs=objs.filter(o=>o.x>-.2);
+   for(const p of 'AB'){
+    const m=me[p],[g,w,h]=sizeTo(sideOf(p).querySelector('canvas')),u=Math.max(.5,Math.min(1.1,h/560)),px=Math.max(52,w*.2);m.safe-=q;
+    const k=(held.has(keys[p][1])?1:0)-(held.has(keys[p][0])?1:0);if(k){m.want=null;m.y+=k*q*.95}else if(m.want!==null){const z=m.want-m.y;m.y+=Math.sign(z)*Math.min(Math.abs(z),q*1.8)}m.y=Math.max(.14,Math.min(.9,m.y));
+    g.strokeStyle='#ffffff40';g.lineWidth=4;g.lineCap='round';for(let i=0;i<6;i++){const x=w+60-((45-time)*speed*w*.6+i*171)%(w+120),y=(i*.167+.1)%1*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+36,y);g.stroke()}
+    for(const o of objs){if(m.hit.has(o.id))continue;const x=o.x*w,y=(o.y+(o.bad?Math.sin(t/700+o.a)*.03:0))*h,far=Math.hypot(x-px,y-m.y*h);
+     if(!o.bad&&far<54*u){m.hit.add(o.id);got[p]++;beep(p==='A'?[880]:[988]);continue}
+     if(o.bad&&far<56*u&&m.safe<=0){m.safe=1.6;got[p]=Math.max(0,got[p]-2);beep([200,140],'triangle')}
+     if(o.bad)g.drawImage(bad,x-44*u,y-44*u,88*u,88*u);else{g.beginPath();g.arc(x,y,13*u,0,7);g.fillStyle='#fff3fa';g.strokeStyle=INK;g.lineWidth=3;g.fill();g.stroke();g.beginPath();g.arc(x-4*u,y-4*u,4*u,0,7);g.fillStyle='#ffb9d6';g.fill()}}
+    if(m.safe<=0||Math.floor(t/110)%2){const z=132*u;g.drawImage(art[p],px-z/2,m.y*h-z*.62,z,z)}
+   }
+   tbar(time/45*100);hud();if(time<=0)duoEnd(d,duoBest(got),`Red grabbed ${got.A} pearls and Blue grabbed ${got.B}.`);
+  });
+ });
+}
+let songPick='A';
+function duoBeat(d){
+ songPick=duoOther(songPick);const by=songPick,o=duoOther(by);$('dmid').innerHTML='<span class="bar tbar"><i style="width:0"></i></span>';
+ sideOf(o).innerHTML=`<div class="dq num">${duoName[o]}</div><div class="ds">${duoName[by]} picks the song this time.</div>`;
+ sideOf(by).innerHTML=`<div class="dq num">Pick a song</div><div class="picks tunes">${songs.map((x,i)=>`<button data-v="${i}"><b class="num">${x.name}</b><span>${x.level}</span></button>`).join('')}</div>`;
+ d.pick=(p,v)=>{if(p!==by||!songs[v])return;d.pick=null;d.tip=Object.fromEntries([...'AB'].map(p=>[p,`Hit your arrows in time.${keyTip(p)}`]));duoCount(d,()=>duoJam(d,songs[v]))};
+}
+function duoJam(d,so){
+ const pool=[];while(pool.length<12){const f=duoFact();if(Math.min(...f)>1)pool.push(f)}
+ const {notes,band,facts,beat,bar,end}=writeSong(so,pool),got={A:0,B:0},st={A:{lit:[0,0,0,0],word:['',0,'#fff'],lane:80,x:0},B:{lit:[0,0,0,0],word:['',0,'#fff'],lane:80,x:0}};let now=-3*beat,seen=performance.now(),next=0;
+ // one player sings a line and the other sings it back; who goes first swaps every round
+ for(const n of notes)if(!n.fact)n.p=(Math.floor(n.t/(5*bar)+1e-6)%2===0)===!!n.foe?'A':'B';for(const f of facts)f.got={};
+ const say=(p,t,c)=>{st[p].word=[t,.7,c]};
+ const press=(p,l)=>{
+  if(d.over)return;const at=now+Math.min(.05,(performance.now()-seen)/1000);st[p].lit[l]=.14;
+  const f=facts.find(f=>!f.got[p]&&Math.abs(f.t-at)<.45);
+  if(f){f.got[p]=1;if(f.row[l]===f.v){got[p]+=300;say(p,'Right! +300','#ffe14d');beep([660,880,1175])}else{say(p,`${f.a} × ${f.b} = ${f.v}`,'#ffd0c8');beep([200,150],'triangle')}return}
+  let best=null;for(const n of notes)if(n.p===p&&!n.hit&&n.l===l&&Math.abs(n.t-at)<so.win&&(!best||Math.abs(n.t-at)<Math.abs(best.t-at)))best=n;
+  if(!best){if(notes.some(n=>n.p===p&&Math.abs(n.t-at)<1))got[p]=Math.max(0,got[p]-10);return} // so mashing every arrow does not pay
+  const great=Math.abs(best.t-at)<.075;best.hit=1;got[p]+=great?100:50;say(p,great?'Perfect!':'Good!',great?'#ffe14d':'#9ff5dc');if(ac)sound(p==='A'?'foe':'me',ac.currentTime,best.f);
+ };
+ d.key=k=>{for(const p of 'AB'){const l=duoKeys[p].indexOf(k);if(l>=0)press(p,l)}};
+ duoArena(()=>'<canvas></canvas>');
+ for(const p of 'AB'){const c=sideOf(p).querySelector('canvas');c.onpointerdown=e=>{e.preventDefault();const b=c.getBoundingClientRect(),x=turned(c)?b.right-e.clientX:e.clientX-b.left,l=Math.floor((x-st[p].x)/st[p].lane);if(l>=0&&l<4)press(p,l)}}
+ const arrow=(g,x,y,l,z,fill,al=1)=>{g.save();g.globalAlpha=al;g.translate(x,y);g.rotate([Math.PI,Math.PI/2,-Math.PI/2,0][l]);g.scale(z/64,z/64);g.beginPath();[[-26,-10],[2,-10],[2,-27],[29,0],[2,27],[2,10],[-26,10]].forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath();g.lineJoin='round';g.lineWidth=6;g.strokeStyle=INK;g.stroke();g.fillStyle=fill;g.fill();g.restore()};
+ const text=(g,t,x,y,z,col)=>{g.font=`${z}px "Titan One","Trebuchet MS",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.lineWidth=z*.26;g.strokeStyle=INK;g.strokeText(t,x,y);g.fillStyle=col;g.fillText(t,x,y)};
+ duoLoop(d,q=>{
+  now+=q;seen=performance.now();
+  while(next<band.length&&band[next][0]<now+.12){const [w,k,n]=band[next++];if(k!=='foe'&&ac&&w>now-.1)sound(k,ac.currentTime+w-now,n)}
+  for(const n of notes)if(n.p&&!n.hit&&!n.gone&&n.t<now-so.win){n.gone=1;say(n.p,'Miss','#ffd0c8')}
+  for(const f of facts)if(f.t<now-.45)for(const p of 'AB')if(!f.got[p]){f.got[p]=1;say(p,`${f.a} × ${f.b} = ${f.v}`,'#ffd0c8')}
+  const spot=now<0?-1:now%(5*bar)/bar,round=Math.floor(Math.max(0,now)/(5*bar)),first=round%2?'B':'A',f=facts[round],sings=spot<0?'':spot<1.9?first:spot<3.9?duoOther(first):'both';
+  duoHud(got,Object.fromEntries([...'AB'].map(p=>[p,now>=end?'Song over':!sings?'Get ready':f&&spot>3&&!f.got[p]?`${f.a} × ${f.b} = ?`:sings==='both'?'Next round':sings===p?'Your turn!':`${duoName[sings]} sings`])));tbar(now/end*100);for(const p of 'AB')sideOf(p).querySelector('.dh').classList.toggle('ask',!!f&&spot>3&&!f.got[p]&&now<end);
+  for(const p of 'AB'){
+   const m=st[p],[g,w,h]=sizeTo(sideOf(p).querySelector('canvas')),lane=m.lane=Math.min(92,w/4,h*.28),x0=m.x=(w-lane*4)/2,z=lane*.8,ry=h-lane*.6,v=(ry-20)/(so.see*.85);m.word[1]-=q;
+   g.fillStyle='#0b144055';g.fillRect(x0,0,lane*4,h);
+   for(let l=0;l<4;l++){m.lit[l]-=q;arrow(g,x0+(l+.5)*lane,ry,l,z*(m.lit[l]>0?1.12:1),m.lit[l]>0?jamInk[l]:'#ffffff55')}
+   for(const n of notes){if(n.p?n.p!==p||n.hit||n.gone:n.fact.got[p])continue;const y=ry-(n.t-now)*v;if(y<-40||y>h+40)continue;const x=x0+(n.l+.5)*lane;
+    if(n.p)arrow(g,x,y,n.l,z,jamInk[n.l]);else{g.beginPath();g.arc(x,y,z*.48,0,7);g.fillStyle='#fff';g.strokeStyle=INK;g.lineWidth=4;g.fill();g.stroke();g.fillStyle=INK;g.font=`${z*.4}px "Titan One","Trebuchet MS",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(n.num,x,y)}}
+   if(hasKeys)for(let l=0;l<4;l++)text(g,duoKeys[p][l],x0+(l+.5)*lane,h-9,13,'#fff');
+   if(m.word[1]>0)text(g,m.word[0],w/2,h*.42,Math.min(32,h*.11),m.word[2]);
+  }
+  if(now>end+.6)duoEnd(d,duoBest(got),`Red scored ${got.A} and Blue scored ${got.B}.`);
+ });
+}
 // both players may press at the same moment, so act on the press itself, not the click
 const duoTap=e=>{const d=duoNow,b=e.target.closest('button');if(!d||!b)return;const side=b.closest('.side');if(side&&b.dataset.v!==undefined)d.pick?.(side.id==='dA'?'A':'B',+b.dataset.v);else if(b.dataset.cell!==undefined)d.cell?.(+b.dataset.cell)};
 $('duo').addEventListener('pointerdown',e=>{if(e.button)return;duoTap(e)});
 $('duo').addEventListener('click',e=>{if(e.detail===0)duoTap(e)}); // Enter or Space on a focused button
-addEventListener('keydown',e=>{if(!duoNow||duoNow.over||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;duoNow.key?.(e.key.toLowerCase())});
-$('duos').onclick=e=>{const k=e.target.dataset.duo;if(k)duoPlay(k)};
+addEventListener('keydown',e=>{if(!duoNow||duoNow.over||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key.startsWith('Arrow'))e.preventDefault();duoNow.key?.(e.key.toLowerCase())});
+addEventListener('keyup',e=>duoNow?.keyup?.(e.key.toLowerCase()));addEventListener('blur',()=>duoNow?.keyup?.(''));
+$('arcade').addEventListener('click',e=>{const k=e.target.dataset.duo;if(k)duoPlay(k)});
 $('dsets').onclick=e=>{const k=e.target.dataset.dset;if(k){duoSet=k;duoStalls()}};
 $('dquit').onclick=$('dback').onclick=()=>arcade();$('dagain').onclick=()=>{if(duoNow)duoPlay(duoNow.k)};
 
@@ -1345,7 +1480,7 @@ games.beat={name:'Reef Beat Battle',cost:5,prize:'phones',about:'A rhythm battle
  art:()=>[[14,58,180],[38,34,90],[62,58,-90],[86,34,0]].map(([x,y,a],i)=>`<path transform="translate(${x} ${y}) rotate(${a}) scale(.4)" d="M-26-10H2V-27L29 0 2 27V10H-26z" fill="${jamInk[i]}" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>`).join('')};
 function arcade(){
  M=null;show('arcade');duoStalls();$('purse').textContent=`You have ${count(purse())} to spend`;
- $('stalls').innerHTML=Object.entries(games).map(([k,g])=>{const short=g.cost-purse();return `<div class="stall">${`<svg viewBox="0 0 100 92" preserveAspectRatio="xMidYMid slice" style="background:${{pop:'#3fb8c6',match:'#ff8fc0',dash:'#1f6fa8',beat:'#6a3aa0'}[k]}" aria-hidden="true">${k==='dash'?g.art().replace('<svg ','<svg width="120" height="120" '):g.art()}</svg>`}<div><h3 class="num">${g.name}</h3><p>${g.about}</p><p><b>${S.won[k]?`Prize won: ${hats[g.prize][0].toLowerCase()}!`:g.win}</b></p>${S.top[k]?`<p>${g.best(S.top[k])}</p>`:''}<button class="go" data-game="${k}" ${short>0?'disabled':''}>${short>0?`Need ${short} more`:`Play for ${count(g.cost)}`}</button></div></div>`}).join('');
+ $('stalls').innerHTML=Object.entries(games).map(([k,g])=>{const short=g.cost-purse();return `<div class="stall">${`<svg viewBox="0 0 100 92" preserveAspectRatio="xMidYMid slice" style="background:${{pop:'#3fb8c6',match:'#ff8fc0',dash:'#1f6fa8',beat:'#6a3aa0'}[k]}" aria-hidden="true">${k==='dash'?g.art().replace('<svg ','<svg width="120" height="120" '):g.art()}</svg>`}<div><h3 class="num">${g.name}</h3><p>${g.about}</p><p><b>${S.won[k]?`Prize won: ${hats[g.prize][0].toLowerCase()}!`:g.win}</b></p>${S.top[k]?`<p>${g.best(S.top[k])}</p>`:''}<button class="go" data-game="${k}" ${short>0?'disabled':''}>${short>0?`Need ${short} more`:`Play for ${count(g.cost)}`}</button> <button class="alt" data-duo="${k}">2 players, free</button></div></div>`}).join('');
 }
 let M=null;
 function playGame(k){
@@ -1435,9 +1570,9 @@ function beatGame(m){
  $('field').innerHTML='<div id="songs"><h2>Pick a song</h2><p>Use the arrow keys, or tap the four arrows. When a times table fact shows up, hit the arrow with the right answer.</p>'+songs.map((x,i)=>`<button data-song="${i}">${pic(x.foe)}<span><b>${x.name}</b><span>${x.level}. You against ${who(x.foe)[0].replace('The','the')}.</span></span></button>`).join('')+'</div>';
  $('songs').onclick=e=>{const b=e.target.closest('[data-song]');if(b&&M===m)jam(m,songs[b.dataset.song])};
 }
-function writeSong(so){
+function writeSong(so,pick){
  let z=so.seed;const rnd2=n=>(z=(z*1103515245+12345)%2147483648,Math.floor(z/65536)%n);
- const beat=60/so.bpm,bar=beat*4,notes=[],band=[],facts=[],pool=shuffle(slowest().slice(0,12).map(x=>x.f));
+ const beat=60/so.bpm,bar=beat*4,notes=[],band=[],facts=[],pool=pick||shuffle(slowest().slice(0,12).map(x=>x.f));
  const tone=(root,l)=>57+root+[0,[0,-5].includes(root)||root===5?3:4,7,12][l];
  for(let n=0;n<so.rounds;n++){
   const at=n*5*bar;let was=-1;
