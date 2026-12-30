@@ -126,6 +126,10 @@ td{background:#2a3b7a}
 #owait{margin:16px 0}#ocode{font:800 28px Nunito,sans-serif;letter-spacing:3px;text-transform:uppercase;width:100%;max-width:240px;padding:8px 12px;border:3px solid #9fb6c4;border-radius:14px;color:var(--ink);background:#fff}#online #oshow{font-size:clamp(40px,12vw,64px);line-height:1.1;letter-spacing:3px;user-select:all;-webkit-user-select:all}#online #oshow:empty{display:none}
 .oset{display:flex;flex-wrap:wrap;gap:8px}.oset button{background:#e4ecef;border-radius:14px;padding:8px 16px}.oset [aria-pressed=true]{background:var(--gold)}
 @media(max-width:640px){#opick{grid-template-columns:minmax(0,1fr)}}
+#ptop{margin:16px 0}#ptop .bar{width:100%;margin:0}#pbar{background:#f0a51e}#pnews{font-weight:800}#pnews:empty{display:none}.psub{font-size:24px;margin:22px 0 10px}.gift{background:var(--gold)!important}
+#pjobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.job{background:#fff;color:var(--ink);border-radius:18px;padding:14px;font-weight:800;line-height:1.3;display:grid;gap:6px;align-content:space-between}.job .bar{margin:0}.job small{font-size:15px}.job.ok{background:#d9f5e0}
+#ptrack{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-bottom:18px}.tier{background:#fff;color:var(--ink);border-radius:18px;padding:8px 6px 10px;text-align:center;font-size:14px;font-weight:800;line-height:1.25;border:4px solid #fff}.tier svg{width:72px;height:54px;margin:4px auto}.tier b{display:block;font-size:15px}.tier.got{background:#d9f5e0;border-color:#5cc983}.tier.now{border-color:var(--gold);background:#fff6d6}
+@media(max-width:640px){#pjobs{grid-template-columns:minmax(0,1fr)}#ptrack{grid-template-columns:repeat(3,minmax(0,1fr))}}
 #mini{width:clamp(116px,24vw,180px);border:4px solid #fff;border-radius:14px;box-shadow:0 4px 0 #10244a55;pointer-events:none}
 #act{position:absolute;right:16px;bottom:22px}
 #toast{position:absolute;top:26%;left:16px;right:16px;text-align:center;font-size:clamp(28px,6vw,46px);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;opacity:0;pointer-events:none}
@@ -265,7 +269,7 @@ h1{user-select:none;-webkit-user-select:none}
 <div id="duel" aria-hidden="true"></div>
 <div class="wrap"><h1>Reef Battle</h1>
 <div id="intro"><p>Swim anywhere in the reef and find 13 wild creatures, one for every times table. Each right answer is a hit. Win, and they join your team!</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px"><button class="go" id="first"></button><button class="alt" id="toSaves">Saved games</button></div></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><button class="go" id="first"></button><button class="alt" id="toSaves">Saved games</button><button class="alt" id="toPass"></button></div></div></div>
 <button id="mute"></button>
 </header>
 <section id="team"><div class="wrap"><div id="level"><h3 class="num">Battle level</h3><div role="group" aria-label="Battle level"><button data-lv="0">Normal</button><button data-lv="1">Advanced</button></div><p id="lvt"></p></div><h2 id="th"></h2><p id="tp"></p><div id="pals"></div><p id="homebtn" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px"><button class="go" id="toZoo2">See my creatures</button><button class="alt" id="toDress2">Dress up</button><button class="alt" id="toArcade">Shell Arcade</button><button class="alt" id="toOnline">Online battle</button></p></div></section>
@@ -328,6 +332,11 @@ h1{user-select:none;-webkit-user-select:none}
 
 <main id="scene" hidden><div id="film"></div><button id="skip">Skip</button><div id="cap"><p id="line" role="status"></p><div id="sbtn"></div></div></main>
 
+<main id="pass" class="page" hidden><div class="wrap"><div class="bar2"><h2>Reef Pass</h2><button class="go" id="fromPass">Back to menu</button></div>
+<div class="ocard" id="ptop"><h3 class="num" id="plv"></h3><span class="bar"><i id="pbar"></i></span><p id="ppt"></p><button class="go" id="pget"></button><p id="pnews" role="status"></p></div>
+<h2 class="psub">Today’s missions</h2><div id="pjobs"></div>
+<h2 class="psub">Prizes</h2><div id="ptrack"></div>
+<p class="ofine">The Reef Pass is free and never runs out. Every right answer is 1 point and every island, Kraken or online win is 10. Each mission is 15.</p></div></main>
 <main id="online" class="page" hidden><div class="wrap"><div class="bar2"><h2>Online battle</h2><button class="go" id="fromOnline">Back to menu</button></div>
 <p id="onote" role="status"></p>
 <div id="opick"><div class="ocard"><h3 class="num">Start a battle</h3><p>Pick the tables, then give your friend the code.</p><div class="oset" role="group" aria-label="Times tables to use"><button data-set="easy">0 to 5</button><button data-set="mid">2 to 9</button><button data-set="all">2 to 12</button></div><button class="go" id="omake">Get a code</button></div>
@@ -346,7 +355,7 @@ h1{user-select:none;-webkit-user-select:none}
 <div id="panel"><div id="say" role="status"></div><div id="ask" class="num"><span id="q"></span><span>=</span><span id="ans"></span></div><div id="pad"></div></div>
 </main>
 
-<main id="end" hidden><div><div id="pic"></div><h2 id="et"></h2><div class="pearls" id="ep"></div><p id="ed"></p><p id="em"></p><p id="er" style="font-weight:800;color:#ffd35c"></p><div id="acts"></div></div></main>
+<main id="end" hidden><div><div id="pic"></div><h2 id="et"></h2><div class="pearls" id="ep"></div><p id="ed"></p><p id="em"></p><p id="er" style="font-weight:800;color:#ffd35c"></p><p id="ex" style="font-weight:800"></p><div id="acts"></div></div></main>
 
 <script>
 {
@@ -465,19 +474,29 @@ flower:['Flower',()=>`<g transform="translate(16 -2)">`+range(5).map(i=>`<g tran
 helmet:['Bubble helmet',()=>`<circle cx="0" cy="30" r="52" fill="#c9f6ff" opacity=".28"/><circle cx="0" cy="30" r="52" fill="none" stroke="${INK}" stroke-width="3"/>`+line('M-36 8Q-28-10-10-14','#fff',6),'pop'],
 halo:['Star halo',()=>`<ellipse cx="0" cy="-16" rx="30" ry="9" fill="none" stroke="${INK}" stroke-width="11"/><ellipse cx="0" cy="-16" rx="30" ry="9" fill="none" stroke="#ffe14d" stroke-width="6"/>`+star(-30,-16,9,'#fff')+star(30,-16,9,'#fff')+star(0,-26,9,'#fff'),'match'],
 horns:['Sea dragon horns',()=>C('M-10 4Q-30 0-34-30-20-16-6-8zM10 4Q30 0 34-30 20-16 6-8z','#7fe9ff','#2f8fd0',-2,-2)+C('M-7 2L0-24 7 2z','#ffd94d','#d9951a',-2,-1),'dash'],
-phones:['Headphones',()=>`<path d="M-43 30Q-46-22 0-22T43 30" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M-43 30Q-46-22 0-22T43 30" fill="none" stroke="#ff5fa2" stroke-width="7" stroke-linecap="round"/>`+[-44,44].map(x=>`<rect x="${x-10}" y="16" width="20" height="34" rx="9" fill="#7fe9ff" stroke="${INK}" stroke-width="3"/><rect x="${x-4}" y="22" width="8" height="22" rx="4" fill="#2f8fd0"/>`).join(''),'beat']};
+phones:['Headphones',()=>`<path d="M-43 30Q-46-22 0-22T43 30" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M-43 30Q-46-22 0-22T43 30" fill="none" stroke="#ff5fa2" stroke-width="7" stroke-linecap="round"/>`+[-44,44].map(x=>`<rect x="${x-10}" y="16" width="20" height="34" rx="9" fill="#7fe9ff" stroke="${INK}" stroke-width="3"/><rect x="${x-4}" y="22" width="8" height="22" rx="4" fill="#2f8fd0"/>`).join(''),'beat'],
+// prizes from the Reef Pass: '#4' means level 4
+snorkel:['Snorkel',()=>`<path d="M30 40Q46 38 44 16V-34" fill="none" stroke="${INK}" stroke-width="13" stroke-linecap="round"/><path d="M30 40Q46 38 44 16V-34" fill="none" stroke="#ffd23f" stroke-width="7" stroke-linecap="round"/><path d="M44-20V-34" stroke="#ff5a4e" stroke-width="7" stroke-linecap="round"/>`,'#4'],
+pirate:['Pirate hat',()=>C('M-42 2Q-40-20-18-20 0-46 18-20 40-20 42 2 0-14-42 2z','#2b2550','#16122e',-2,-2)+line('M-36-3Q0-19 36-3','#ffd94d',3)+el(0,-22,7,6,'#fff')+el(-3,-22,1.8,2,INK)+el(3,-22,1.800,2,INK)+line('M-8-11L8-16M8-11L-8-16','#fff',3),'#8'],
+fin:['Shark fin',()=>C('M-22 4Q-18-34 20-46 8-22 24 4 0-4-22 4z','#7f9cc4','#4a658f',-3,-2)+line('M-8-8Q-4-22 6-30','#c9dcf5',3),'#10'],
+jelly:['Jelly hat',()=>range(5).map(i=>L(`M${-24+i*12}-4q${i%2?6:-6} 9 0 18`,i%2?'#ffb3e2':'#d58cf5',4)).join('')+C('M-34 0Q-34-36 0-36T34 0Q24-6 17 0 8-6 0 0-8-6-17 0-24-6-34 0z','#e6a8ff','#a562d6',-2,-2)+el(-12,-20,4,6,'#fff',.7),'#16'],
+champ:['Champion crown',()=>C('M-34 4L-40-26-20-10-14-38 0-14 14-38 20-10 40-26 34 4Q0-6-34 4z','#ffe14d','#e09a16',-2,-2)+E(0,-8,6,6,'#3fd0e8','#1a86b0',-1,-1)+E(-20,-4,4,4,'#ff5b7f','#c92d56',-1,-1)+E(20,-4,4,4,'#ff5b7f','#c92d56',-1,-1)+star(-14,-40,8)+star(14,-40,8),'#20']};
 const both=(e,f)=>f(e[4],e[5],e[8])+(e[6]?f(e[6],e[7],e[8])+line(`M${e[4]+e[8]+1} ${e[5]}L${e[6]-e[8]-1} ${e[7]}`):'');
 const specs={none:['None',()=>''],
 round:['Round glasses',e=>both(e,(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q+2}" fill="#ffffff22" stroke="${INK}" stroke-width="3.4"/>`)],
 star:['Star glasses',e=>both(e,(x,y,q)=>`<path d="${range(10).map(i=>{const a=i*Math.PI/5-Math.PI/2,z=(i%2?.72:1.45)*q;return (i?'L':'M')+(x+Math.cos(a)*z).toFixed(1)+' '+(y+Math.sin(a)*z).toFixed(1)}).join('')}z" fill="#ffe14d55" stroke="#ff4f8f" stroke-width="3.6" stroke-linejoin="round"/>`)],
 shades:['Shades',e=>both(e,(x,y,q)=>`<rect x="${x-q-1}" y="${y-q*.8}" width="${2*q+2}" height="${q*1.7}" rx="6" fill="#1c1430" stroke="${INK}" stroke-width="3"/>`+line(`M${x-q*.5} ${y+q*.3}l${q*.6} ${-q*.7}`,'#8fb4ff',3))],
-goggles:['Goggles',e=>both(e,(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q+2}" fill="#7fe9ff44" stroke="#ff8a26" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${q+4.500}" fill="none" stroke="${INK}" stroke-width="2"/>`+line(`M${x-q*.6} ${y-q*.4}q3-5 8-6`,'#fff',3))]};
-const trails={bubbles:'Bubbles',stars:'Stars',hearts:'Hearts',rainbow:'Rainbow'};
+goggles:['Goggles',e=>both(e,(x,y,q)=>`<circle cx="${x}" cy="${y}" r="${q+2}" fill="#7fe9ff44" stroke="#ff8a26" stroke-width="5"/><circle cx="${x}" cy="${y}" r="${q+4.500}" fill="none" stroke="${INK}" stroke-width="2"/>`+line(`M${x-q*.6} ${y-q*.4}q3-5 8-6`,'#fff',3))],
+heart:['Heart glasses',e=>both(e,(x,y,q)=>`<path d="M${x} ${y+q*1.25}C${x-q*2} ${y-q*.1} ${x-q*1.1} ${y-q*1.7} ${x} ${y-q*.6} ${x+q*1.1} ${y-q*1.7} ${x+q*2} ${y-q*.1} ${x} ${y+q*1.25}z" fill="#ff5f8f44" stroke="#ff2f6f" stroke-width="3.6" stroke-linejoin="round"/>`),'#2'],
+monocle:['Pearl monocle',e=>`<circle cx="${e[4]}" cy="${e[5]}" r="${e[8]+3}" fill="#ffffff33" stroke="${INK}" stroke-width="7"/><circle cx="${e[4]}" cy="${e[5]}" r="${e[8]+3}" fill="none" stroke="#ffd23f" stroke-width="3.4"/>`+range(4).map(i=>`<circle cx="${e[4]-e[8]*.4-i*2}" cy="${e[5]+e[8]+8+i*6}" r="3" fill="#fff" stroke="${INK}" stroke-width="1.5"/>`).join(''),'#12']};
+const trails={bubbles:'Bubbles',stars:'Stars',hearts:'Hearts',rainbow:'Rainbow',fish:'Little fish',bolts:'Lightning'},trailAt={fish:'#6',bolts:'#14'};
+// is this outfit unlocked? Some come from arcade games, some from levels of the Reef Pass
+const owned=(g,s=S)=>!g||(g[0]==='#'?s.pt>=+g.slice(1):!!s.won[g]),lockedBy=g=>g[0]==='#'?`Reef Pass level ${g.slice(1)}`:`Win it in ${games[g].name}`;
 const dress=(k,l=S.look,box='-8 -14 136 136')=>{const f=fit[k],i='h'+uid++;return svg((l.hue?`<filter id="${i}" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="${l.hue}"/></filter><g filter="url(#${i})">${cast[k]()}</g>`:cast[k]())+(specs[l.eyes]||specs.none)[1](f)+`<g transform="translate(${f[0]} ${f[1]}) rotate(${f[3]}) scale(${f[2]})">${(hats[l.hat]||hats.none)[1]()}</g>`,box)};
 const myName=()=>S.look.name||who(S.partner)[0];
 
 /* ---------- saved progress ---------- */
-const KEY='reef-battle-v1',blank=()=>({found:{},facts:{},best:0,mute:false,starter:'',partner:'',xp:0,boss:0,shells:[],pos:null,look:{hue:0,hat:'none',eyes:'none',trail:'bubbles',name:''},pace:[],since:0,teased:0,woke:false,fight:null,when:0,earned:0,spent:0,won:{},top:{},eggs:{},adv:false,ace:{},duels:0});
+const KEY='reef-battle-v1',blank=()=>({found:{},facts:{},best:0,mute:false,starter:'',partner:'',xp:0,boss:0,shells:[],pos:null,look:{hue:0,hat:'none',eyes:'none',trail:'bubbles',name:''},pace:[],since:0,teased:0,woke:false,fight:null,when:0,earned:0,spent:0,won:{},top:{},eggs:{},adv:false,ace:{},duels:0,pp:0,pt:0,day:{d:'',p:[0,0,0],k:[0,0,0]}});
 // three saved games, each under its own key; the first keeps the original key
 const keyOf=i=>i?KEY+'-'+i:KEY;
 const load=i=>{try{const d=JSON.parse(localStorage.getItem(keyOf(i)));return d&&d.starter?Object.assign(blank(),d):null}catch(e){return null}};
@@ -495,6 +514,7 @@ const rules={
  story:['Kraken scenes when slowing down','on',{on:'On',off:'Off'}],
  arcade:['Shell Arcade','on',{on:'Open',off:'Closed'}],
  online:['Online battles with friends','on',{on:'On',off:'Off'}],
+ pass:['Reef Pass','on',{on:'Show',off:'Hide'}],
  chart:['Times table chart on the secret page','on',{on:'Show',off:'Hide'}],
  wipe:['Players can erase saved games','on',{on:'Yes',off:'No'}]};
 const RULE={pin:''};for(const k in rules)RULE[k]=rules[k][1];
@@ -528,7 +548,7 @@ const beep=(notes,type='sine')=>{if(S.mute)return;try{ac??=new (window.AudioCont
 
 /* ---------- home ---------- */
 let G=null,timer;
-const show=v=>{for(const i of ['home','world','zoo','dressup','saves','arcade','secrets','admin','booth','scene','online','play','end'])$(i).hidden=i!==v;if(N&&!['online','play','end'].includes(v))netStop()};
+const show=v=>{for(const i of ['home','world','zoo','dressup','saves','arcade','secrets','admin','booth','scene','online','pass','play','end'])$(i).hidden=i!==v;if(N&&!['online','play','end'].includes(v))netStop()};
 // the online battle in progress, if there is one
 let N=null;
 const pearls=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');
@@ -560,7 +580,7 @@ function home(){
  let k=0,l=0;
  $('grid').innerHTML='<tr><th>×</th>'+range(TOP+1).map(b=>`<th scope="col">${b}</th>`).join('')+'</tr>'+range(TOP+1).map(a=>`<tr><th scope="row">${a}</th>`+range(TOP+1).map(b=>{const s=status(a,b);k+=s==='know';l+=s==='learn';return `<td class="${s}">${s?a*b:''}</td>`}).join('')+'</tr>').join('');
  $('kn').textContent=`${k} of 169 known`;$('ln').textContent=`${l} still practicing`;
- $('reset').textContent='Start over';$('reset').hidden=RULE.wipe==='off';$('toArcade').hidden=RULE.arcade==='off';$('toOnline').hidden=RULE.online==='off';
+ $('reset').textContent='Start over';$('reset').hidden=RULE.wipe==='off';$('toArcade').hidden=RULE.arcade==='off';$('toOnline').hidden=RULE.online==='off';$('toPass').hidden=!has||RULE.pass==='off';$('toPass').textContent=passReady()?`Reef Pass: ${passReady()} to collect`:'Reef Pass';$('toPass').className=passReady()?'alt gift':'alt';
 }
 
 /* ---------- a battle ---------- */
@@ -666,7 +686,7 @@ function submit(){
    if(!race&&G.streak%3===0&&G.mine<G.mmax){G.mine+=10;t=`${G.streak} in a row! ${me[0]} got 10 health back.`}
    say(t);
   }else{save();G.queue.splice(Math.min(3,G.queue.length),0,[a,b,pts-dmg]);say(`Half hit! ${a} × ${b} will come back.`)}
-  const won=G.hp<=0;
+  passHit(a,b);const won=G.hp<=0;
   strike('me','foe',dmg,()=>{if(won){$('foe').classList.add('out');if(!race)say(`${foe[0]} is out of energy!`)}});
   later(()=>{if(!race&&!won&&G.mode==='table'&&!G.teased&&RULE.story==='on'&&slowing()){G.teased=true;tease()}else ask()},race?won?800:480:won?1700:1150);
  }else{
@@ -736,11 +756,45 @@ function finish(lost){
   else{const c=pals[g.n],isNew=!S.found[g.n];S.found[g.n]=Math.max(p,S.found[g.n]||0);save();$('pic').innerHTML=pic(g.n);
    $('et').textContent=isNew?`${c[0]} the ${c[1]} joined your team!`:`You beat ${c[0]} again!`;$('ed').textContent=c[2]}
  }
- const pay=(lost?0:g.mode==='race'?Math.floor(g.hits/5):g.mode==='mix'?10:(2+(m.length?m.length<3?2:1:3)))*RULE.pay*(g.adv?2:1);if(!lost&&g.adv)S.ace[g.mode==='mix'?'boss':g.n]=1;if(!lost&&g.mode!=='race')wonAt=performance.now();S.earned+=pay;save();$('er').textContent=pay?`${g.adv?'Advanced win! ':''}You earned ${count(pay)} for the Shell Arcade.`:'';
+ const pay=(lost?0:g.mode==='race'?Math.floor(g.hits/5):g.mode==='mix'?10:(2+(m.length?m.length<3?2:1:3)))*RULE.pay*(g.adv?2:1);if(!lost&&g.adv)S.ace[g.mode==='mix'?'boss':g.n]=1;if(!lost&&g.mode!=='race')wonAt=performance.now();S.earned+=pay;save();$('er').textContent=pay?`${g.adv?'Advanced win! ':''}You earned ${count(pay)} for the Shell Arcade.`:'';passEnd(g.mode,!lost,m.length,g.adv);
  $('em').textContent=m.length?'Ones to practice: '+m.map(([a,b])=>`${a} × ${b} = ${a*b}`).join(',  '):g.hits?'No misses at all. Perfect battle!':'';
  const btn=[`<button class="${lost?'go':'alt'}" data-go="again">${go}</button>`,`<button class="${lost?'alt':'go'}" data-go="reef">Keep exploring</button>`];$('acts').innerHTML=(lost?btn:btn.reverse()).join('');
  $('acts').onclick=e=>{const k=e.target.dataset?.go;if(!k)return;k==='reef'?explore():start(g.mode,g.n)};
  beep(lost?[392,330,262]:[523,659,784,1047]);show('end');$('end').scrollTop=0;
+}
+
+/* ---------- the Reef Pass: free prizes for practising ---------- */
+const PASS={step:30,job:15,win:10,prizes:[5,['eyes','heart'],5,['hat','snorkel'],10,['trail','fish'],5,['hat','pirate'],10,['hat','fin'],10,['eyes','monocle'],10,['trail','bolts'],15,['hat','jelly'],15,20,20,['hat','champ']]};
+const passLevel=p=>Math.floor(p/PASS.step),passReady=()=>Math.max(0,passLevel(S.pp)-S.pt),prizeAt=n=>PASS.prizes[n-1]??5;
+const prizeName=p=>Array.isArray(p)?({hat:hats,eyes:specs}[p[0]]?.[p[1]][0]??trails[p[1]]+' trail'):count(p);
+const prizeArt=p=>!Array.isArray(p)?svg(P('M0-22Q28-24 28 2 16 20 8 22H-8Q-16 20-28 2-28-24 0-22z','#ffd23f')+line('M0-22Q28-24 28 2 16 20 8 22H-8Q-16 20-28 2-28-24 0-22zM0-20V20M-15-16L-5 20M15-16L5 20'),'-40 -30 80 60'):p[0]==='hat'?hatArt(p[1]):p[0]==='eyes'?eyeArt(p[1]):trailArt(p[1]);
+// three missions a day, one from each row; "hit" runs on a right answer, "win" after a won battle, "top" keeps the best instead of adding up
+const jobPool=[
+ [{t:'Get 30 right answers',n:30,hit:()=>1},{t:'Answer 10 facts with a 6, 7, 8 or 9',n:10,hit:(a,b)=>[a,b].some(x=>x>5&&x<10)?1:0},{t:'Answer 10 facts with a 3 or 4',n:10,hit:(a,b)=>[a,b].some(x=>x===3||x===4)?1:0},{t:'Answer 10 facts with a 10, 11 or 12',n:10,hit:(a,b)=>Math.max(a,b)>9?1:0}],
+ [{t:'Win 2 island battles',n:2,win:(k)=>k==='table'?1:0},{t:'Win a battle with no misses',n:1,win:(k,m)=>k!=='race'&&!m?1:0},{t:'Win an Advanced battle',n:1,win:(k,m,adv)=>adv?1:0}],
+ [{t:'Get 8 right in a row',n:8,top:1,hit:(a,b,g)=>g.streak},{t:'Land 15 hits in one 60 second challenge',n:15,top:1,hit:(a,b,g)=>g.mode==='race'?g.hits:0}]];
+const jobsNow=()=>{const d=new Date(),day=Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5),key=[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');if(S.day.d!==key)S.day={d:key,p:[0,0,0],k:[0,0,0]};return jobPool.map(l=>l[day%l.length])};
+let passNews=[];
+function passJobs(kind,...x){
+ jobsNow().forEach((j,i)=>{if(!j[kind]||S.day.k[i])return;const v=j[kind](...x);S.day.p[i]=Math.min(j.n,j.top?Math.max(v,S.day.p[i]):S.day.p[i]+v);if(S.day.p[i]>=j.n){S.day.k[i]=1;S.pp+=PASS.job;passNews.push(j.t)}});
+}
+function passHit(a,b){S.pp++;passJobs('hit',a,b,G);save()}
+function passEnd(kind,won,misses,adv){
+ if(won&&kind!=='race')S.pp+=PASS.win;if(won)passJobs('win',kind,misses,adv);save();
+ $('ex').textContent=RULE.pass==='off'?'':(passNews.length?`Mission done: ${passNews.join(', ')}! `:'')+(passReady()?`You have ${passReady()} Reef Pass ${passReady()===1?'prize':'prizes'} to collect on the menu!`:`${PASS.step-S.pp%PASS.step} more points to your next Reef Pass prize.`);passNews=[];
+}
+function passPage(news=''){
+ if(RULE.pass==='off'||!S.starter)return home();
+ show('pass');const jobs=jobsNow(),lv=passLevel(S.pp),n=passReady();save();
+ $('plv').textContent=`Level ${lv}`;$('pbar').style.width=100*(S.pp%PASS.step)/PASS.step+'%';$('ppt').textContent=`${S.pp%PASS.step} of ${PASS.step} points to level ${lv+1}${lv>=20?'. Every level now gives 5 shells':''}.`;
+ $('pget').hidden=!n;$('pget').textContent=`Collect ${n} ${n===1?'prize':'prizes'}`;$('pnews').textContent=news;
+ $('pjobs').innerHTML=jobs.map((j,i)=>`<div class="job ${S.day.k[i]?'ok':''}">${j.t}<span class="bar"><i style="width:${100*S.day.p[i]/j.n}%"></i></span><small>${S.day.k[i]?`Done! You got ${PASS.job} points.`:`${S.day.p[i]} of ${j.n}`}</small></div>`).join('');
+ $('ptrack').innerHTML=PASS.prizes.map((p,i)=>`<div class="tier ${i<S.pt?'got':i<lv?'now':''}"><b>Level ${i+1}</b>${prizeArt(p)}${prizeName(p)}${i<S.pt?'<br>Collected':i<lv?'<br>Ready!':''}</div>`).join('');
+}
+function passGet(){
+ const got=[];let shells=0;while(passReady()){const p=prizeAt(++S.pt);if(Array.isArray(p))got.push(prizeName(p));else shells+=p}
+ if(shells){S.earned+=shells;got.unshift(count(shells))}if(!got.length)return;save();beep([523,659,784,1047,1319]);
+ passPage(`You got ${got.join(', ')}!${got.length>1||!shells?' Try new outfits in Dress up.':''}`);
 }
 
 /* ---------- online battles ----------
@@ -834,7 +888,7 @@ function netAsk(){const [a,b]=G.queue[0];G.typed='';G.lock=false;G.sec=0;$('q').
 function netAnswer(){
  const n=N,[a,b]=G.queue.shift(),ok=+G.typed===a*b;G.queue.push([a,b]);G.lock=true;note(a,b,G.sec);mark(a,b,ok);
  if(ok){
-  G.streak++;G.hits++;n.hits=Math.min(NET.hits,n.hits+1);S.xp++;save();G.hp=100-10*n.hits;$('ans').className='ok';say(G.streak>=3?`${G.streak} in a row! Super ${who(S.partner)[3]}!`:`${myName()} used ${who(S.partner)[3]}!`);
+  G.streak++;G.hits++;n.hits=Math.min(NET.hits,n.hits+1);S.xp++;save();passHit(a,b);G.hp=100-10*n.hits;$('ans').className='ok';say(G.streak>=3?`${G.streak} in a row! Super ${who(S.partner)[3]}!`:`${myName()} used ${who(S.partner)[3]}!`);
   strike('me','foe',10);netSend({t:'hit',h:n.hits,r:n.round});
   if(n.hits>=NET.hits){if(n.host)netEnd(n,'h');return} // the starter's browser says who was first
   later(netAsk,480);
@@ -857,7 +911,7 @@ function netCard(n,g,how){
  const f=who(n.foe.k)[0],m=g.missed,pay=(how==='win'?4:how==='tie'?2:1)*RULE.pay;clearTimeout(hitT);G=null;S.earned+=pay;if(how==='win'){S.duels++;wonAt=performance.now()}save();
  $('ep').hidden=true;$('pic').innerHTML=how==='lose'?dress(n.foe.k,n.foe.look):dress(S.partner);$('et').textContent=how==='win'?'You won the battle!':how==='tie'?'It is a tie!':`${f} won this time`;
  $('ed').textContent=`You landed ${count(n.hits).replace(/shell/,'hit')}. Your friend landed ${count(n.foeHits).replace(/shell/,'hit')}.`;
- $('em').textContent=m.length?'Ones to practice: '+m.map(([a,b])=>`${a} × ${b} = ${a*b}`).join(',  '):'';$('er').textContent=`You earned ${count(pay)} for the Shell Arcade.`;
+ $('em').textContent=m.length?'Ones to practice: '+m.map(([a,b])=>`${a} × ${b} = ${a*b}`).join(',  '):'';$('er').textContent=`You earned ${count(pay)} for the Shell Arcade.`;passEnd('net',how==='win',m.length,false);
  $('acts').innerHTML='<button class="go" id="oagain" data-go="again">Battle again</button><button class="alt" data-go="reef">Keep exploring</button>';
  $('acts').onclick=e=>{const k=e.target.dataset?.go;if(k==='reef')return explore();if(k!=='again')return;if(N!==n)return online();n.again=true;netSend({t:'again'});$('oagain').disabled=true;$('oagain').textContent='Waiting for your friend';if(n.host&&n.foeAgain)netDeal(n)};
  beep(how==='lose'?[392,330,262]:[523,659,784,1047]);show('end');$('end').scrollTop=0;
@@ -1028,6 +1082,8 @@ function paint(t){
  cx.lineWidth=2.5;puffs.forEach(([x,y,z,l],i)=>{const t=S.look.trail;cx.globalAlpha=l;cx.save();cx.translate(x,y);cx.strokeStyle='#fff';cx.beginPath();
   if(t==='stars'){cx.fillStyle='#ffe14d';cx.strokeStyle=INK;const q=z*1.7;cx.moveTo(0,-q);for(const [a,b] of [[q,0],[0,q],[-q,0],[0,-q]])cx.quadraticCurveTo(0,0,a,b)}
   else if(t==='hearts'){cx.fillStyle='#ff5f8f';cx.strokeStyle=INK;const q=z*1.3;cx.moveTo(0,q);cx.bezierCurveTo(-q*2,-q*.3,-q*.8,-q*1.5,0,-q*.4);cx.bezierCurveTo(q*.8,-q*1.5,q*2,-q*.3,0,q)}
+  else if(t==='fish'){cx.fillStyle=['#ff8a26','#ffd12e','#ff8fc0'][i%3];cx.strokeStyle=INK;const q=z/6;cx.moveTo(-11*q,0);cx.quadraticCurveTo(-2*q,-11*q,8*q,0);cx.lineTo(14*q,-7*q);cx.lineTo(14*q,7*q);cx.lineTo(8*q,0);cx.quadraticCurveTo(-2*q,11*q,-11*q,0)}
+  else if(t==='bolts'){cx.fillStyle='#ffe14d';cx.strokeStyle=INK;const q=z/6;[[3,-11],[-7,2],[-1,2],[-3,11],[7,-3],[1,-3]].forEach(([a,b],j)=>cx[j?'lineTo':'moveTo'](a*q,b*q));cx.closePath()}
   else{cx.fillStyle=t==='rainbow'?`hsl(${(x+y)*1.5%360} 90% 65%)`:'#ffffff55';cx.arc(0,0,z,0,7)}
   cx.fill();cx.stroke();cx.restore()});cx.globalAlpha=1;
  if(dark>.02){const g=cx.createRadialGradient(me.x,me.y-50,90,me.x,me.y-50,460);g.addColorStop(0,'rgba(18,10,60,0)');g.addColorStop(1,`rgba(18,10,60,${.62*dark})`);cx.fillStyle=g;cx.fillRect(X,Y,vw,vh)}
@@ -1073,12 +1129,16 @@ $('zoo').onclick=e=>{const k=e.target.closest('[data-z]')?.dataset.z;if(!k)retur
 
 /* ---------- dress up ---------- */
 function mirror(){$('glass').innerHTML=dress(S.partner);$('gn').textContent=myName()}
+// small pictures for the tiles; tall or wide things get a bigger frame so they stay clear of their labels
+const hatArt=k=>svg(hats[k][1](),{snorkel:'-34 -44 128 96',helmet:'-76 -28 152 114',phones:'-68 -34 136 102'}[k]||'-48 -52 96 72'),eyeArt=k=>svg(specs[k][1]([0,0,0,0,-18,0,18,0,13]),k==='monocle'?'-78 -24 116 81':'-40 -28 80 56');
+const bolt=(x,y,z)=>`M${x+3*z} ${y-11*z}L${x-7*z} ${y+2*z}H${x-z}L${x-3*z} ${y+11*z} ${x+7*z} ${y-3*z}H${x+z}z`,tinyFish=(x,y,z)=>`<g transform="translate(${x} ${y}) scale(${z})"><path d="M-11 0Q-2-11 8 0L14-7V7L8 0Q-2 11-11 0z" fill="#ff8a26" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/><circle cx="-5" cy="-1.500" r="1.700" fill="${INK}"/></g>`;
+const trailArt=k=>svg(range(3).map(i=>{const x=-26+i*26,y=i%2?6:-6;return k==='fish'?tinyFish(x,y,1):k==='bolts'?P(bolt(x,y,1.25),'#ffd23f')+line(bolt(x,y,1.25),INK,2):k==='stars'?star(x,y,13,'#f5b820'):k==='hearts'?P(`M${x} ${y+11}C${x-22} ${y-4} ${x-8} ${y-16} ${x} ${y-5} ${x+8} ${y-16} ${x+22} ${y-4} ${x} ${y+11}z`,'#ff5f8f'):`<circle cx="${x}" cy="${y}" r="10" fill="${k==='rainbow'?['#ff5f6d','#ffd12e','#3fb5e8'][i]:'#bfe8f5'}" stroke="${INK}" stroke-width="2"/>`}).join(''),'-44 -24 88 48');
 function racks(){
- const l=S.look,b=(g,v,art,name)=>`<button data-g="${g}" data-v="${v}" aria-pressed="${String(l[g])===String(v)}">${art}${name}</button>`,item=x=>svg(x,'-48 -52 96 72');
+ const l=S.look,b=(g,v,art,name)=>`<button data-g="${g}" data-v="${v}" aria-pressed="${String(l[g])===String(v)}">${art}${name}</button>`;
  $('r-hue').innerHTML=[[0,'Original'],[45,'Color 2'],[95,'Color 3'],[140,'Color 4'],[180,'Color 5'],[220,'Color 6'],[265,'Color 7'],[315,'Color 8']].map(([h,n])=>b('hue',h,dress(S.partner,{hue:h}),n)).join('');
- $('r-hat').innerHTML=Object.entries(hats).map(([k,[n,f,g]])=>g&&!S.won[g]?`<button disabled>${item(f())}Win it in ${games[g].name}</button>`:b('hat',k,item(f()),n)).join('');
- $('r-eyes').innerHTML=Object.entries(specs).map(([k,[n,f]])=>b('eyes',k,svg(f([0,0,0,0,-18,0,18,0,13]),'-40 -28 80 56'),n)).join('');
- $('r-trail').innerHTML=Object.entries(trails).map(([k,n])=>b('trail',k,svg(range(3).map(i=>{const x=-26+i*26,y=i%2?6:-6;return k==='stars'?star(x,y,13,'#f5b820'):k==='hearts'?P(`M${x} ${y+11}C${x-22} ${y-4} ${x-8} ${y-16} ${x} ${y-5} ${x+8} ${y-16} ${x+22} ${y-4} ${x} ${y+11}z`,'#ff5f8f'):`<circle cx="${x}" cy="${y}" r="10" fill="${k==='rainbow'?['#ff5f6d','#ffd12e','#3fb5e8'][i]:'#bfe8f5'}" stroke="${INK}" stroke-width="2"/>`}).join(''),'-44 -24 88 48'),n)).join('');
+ $('r-hat').innerHTML=Object.entries(hats).map(([k,[n,f,g]])=>!owned(g)?`<button disabled>${hatArt(k)}${lockedBy(g)}</button>`:b('hat',k,hatArt(k),n)).join('');
+ $('r-eyes').innerHTML=Object.entries(specs).map(([k,[n,f,g]])=>{const p=eyeArt(k);return owned(g)?b('eyes',k,p,n):`<button disabled>${p}${lockedBy(g)}</button>`}).join('');
+ $('r-trail').innerHTML=Object.entries(trails).map(([k,n])=>owned(trailAt[k])?b('trail',k,trailArt(k),n):`<button disabled>${trailArt(k)}${lockedBy(trailAt[k])}</button>`).join('');
 }
 function dressup(){show('dressup');$('nick').value=S.look.name;$('nick').placeholder=who(S.partner)[0];mirror();racks();scrollTo(0,0)}
 $('racks').onclick=e=>{const b=e.target.closest('[data-g]');if(!b||b.disabled)return;const {g,v}=b.dataset;S.look[g]=g==='hue'?+v:v;save();beep([660]);mirror();for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)};
@@ -1164,7 +1224,7 @@ $('admIsles').onclick=e=>{const i=e.target.dataset.isle;if(i===undefined)return;
 $('admBody').addEventListener('click',e=>{
  const b=e.target,k=b.dataset.do;if(!k)return;
  if(k==='open'){for(const i of range(TOP+1))S.found[i]??=1;save();panel();told('All 13 islands are beaten. The Kraken wakes next time the reef opens.')}
- if(k==='hats'){for(const g of Object.keys(games))S.won[g]=1;save();told('All prize hats are unlocked in Dress up.')}
+ if(k==='hats'){for(const g of Object.keys(games))S.won[g]=1;save();told('All arcade prize hats are unlocked in Dress up.')}
  if(k==='times'){if(b.textContent!=='Tap again to clear it'){b.textContent='Tap again to clear it';return}S.facts={};S.pace=[];S.since=0;save();panel();told('Answer history cleared.')}
 });
 $('admNewGo').onclick=()=>{const v=$('admNew').value;if(!four(v)){told('A PIN is exactly 4 numbers.');scrollTo(0,0);return}RULE.pin=v;$('admNew').value='';told(saveRules()?'New PIN saved.':'This browser is not letting settings save.');scrollTo(0,0)};
@@ -1400,11 +1460,11 @@ function unpack(t){
  o.starter=d.starter;for(const i of range(TOP+1))if(d.found?.[i])o.found[i]=Math.max(1,int(d.found[i],3));
  o.partner=d.partner===o.starter||o.found[d.partner]?String(d.partner):o.starter;
  for(let a=0;a<=TOP;a++)for(let b=a;b<=TOP;b++){const f=d.facts?.[a+'x'+b];if(f){o.facts[a+'x'+b]={run:int(f.run),miss:int(f.miss)};if(f.t!==undefined)o.facts[a+'x'+b].t=num(f.t,45)}}
- o.best=int(d.best);o.xp=int(d.xp);o.boss=int(d.boss);o.mute=!!d.mute;o.since=int(d.since);o.teased=int(d.teased);o.woke=!!d.woke;o.adv=!!d.adv;o.duels=Number.isSafeInteger(d.duels)&&d.duels>0?Math.min(d.duels,99999):0;for(const k of [...range(TOP+1),'boss'])if(d.ace?.[k])o.ace[k]=1;for(const k of Object.keys(eggs))if(d.eggs?.[k])o.eggs[k]=1;o.earned=int(d.earned);o.spent=int(d.spent);for(const k of Object.keys(games)){if(d.won?.[k])o.won[k]=1;if(d.top?.[k])o.top[k]=int(d.top[k],999999)}
+ o.best=int(d.best);o.xp=int(d.xp);o.boss=int(d.boss);o.mute=!!d.mute;o.since=int(d.since);o.teased=int(d.teased);o.woke=!!d.woke;o.adv=!!d.adv;o.duels=Number.isSafeInteger(d.duels)&&d.duels>0?Math.min(d.duels,99999):0;o.pp=int(d.pp);o.pt=Math.min(int(d.pt),passLevel(o.pp));if(/^\d+-\d+-\d+$/.test(d.day?.d))o.day={d:d.day.d,p:[0,1,2].map(i=>int(d.day.p?.[i],99)),k:[0,1,2].map(i=>d.day.k?.[i]?1:0)};for(const k of [...range(TOP+1),'boss'])if(d.ace?.[k])o.ace[k]=1;for(const k of Object.keys(eggs))if(d.eggs?.[k])o.eggs[k]=1;o.earned=int(d.earned);o.spent=int(d.spent);for(const k of Object.keys(games)){if(d.won?.[k])o.won[k]=1;if(d.top?.[k])o.top[k]=int(d.top[k],999999)}
  if(Array.isArray(d.shells))o.shells=[...new Set(d.shells.filter(i=>Number.isInteger(i)&&i>=0&&i<40))];
  if(Array.isArray(d.pace))o.pace=d.pace.slice(-24).map(v=>num(v,45));
  if(Array.isArray(d.pos))o.pos=[Math.max(50,num(d.pos[0],W-50)),Math.max(70,num(d.pos[1],H-40))];
- const l=d.look||{};o.look={hue:int(l.hue,360),hat:Object.hasOwn(hats,l.hat)&&(!hats[l.hat][2]||o.won[hats[l.hat][2]])?l.hat:'none',eyes:Object.hasOwn(specs,l.eyes)?l.eyes:'none',trail:Object.hasOwn(trails,l.trail)?l.trail:'bubbles',name:String(l.name||'').slice(0,12)};
+ const l=d.look||{};o.look={hue:int(l.hue,360),hat:Object.hasOwn(hats,l.hat)&&owned(hats[l.hat][2],o)?l.hat:'none',eyes:Object.hasOwn(specs,l.eyes)&&owned(specs[l.eyes][2],o)?l.eyes:'none',trail:Object.hasOwn(trails,l.trail)&&owned(trailAt[l.trail],o)?l.trail:'bubbles',name:String(l.name||'').slice(0,12)};
  return o;
 }
 $('copy').onclick=async()=>{const c=pack();$('code').value=c;try{await navigator.clipboard.writeText(c);$('codeSay').textContent='Copied! Paste it on the other device.'}catch(e){$('code').focus();$('code').select();$('codeSay').textContent='The code is in the box. Select it and copy it.'}};
@@ -1459,7 +1519,7 @@ function wake(){
 $('pals').onclick=e=>{const k=e.target.closest('.pal')?.dataset.p;if(!k)return;const isNew=!S.starter;if(isNew)S.starter=k;S.partner=k;save();beep([440,660]);home();if(isNew)explore();else document.querySelector(`[data-p="${k}"]`).focus()};
 $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(d=>`<button class="d num" data-k="${d}">${d}</button>`).join('')+'<button class="alt" data-k="del">Erase</button><button class="go" data-k="go">Attack!</button>';
 $('pad').onclick=e=>{const k=e.target.dataset.k;if(k)press(k)};
-$('toOnline').onclick=()=>online();
+$('toOnline').onclick=()=>online();$('toPass').onclick=()=>passPage();$('fromPass').onclick=()=>home();$('pget').onclick=()=>passGet();
 $('ports').onclick=e=>{const b=e.target.closest('.port');if(b)start('table',+b.dataset.n)};
 $('first').onclick=()=>{if(S.starter&&S.fight){G=S.fight;enter()}else explore()};
 $('level').onclick=e=>{const v=e.target.dataset.lv;if(v!==undefined)setLevel(v==='1')};
