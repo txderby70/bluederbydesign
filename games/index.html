@@ -121,6 +121,11 @@ td{background:#2a3b7a}
 #low{position:absolute;left:14px;bottom:16px;display:grid;gap:8px;pointer-events:none}
 #lvl2{pointer-events:auto;justify-self:start;background:#fff;color:var(--ink);border-radius:12px;padding:5px 12px;font-size:15px}#lvl2.on{background:var(--coral);color:#3a0508}
 #level{background:#fff;color:var(--ink);border-radius:22px;padding:16px 18px;margin:0 0 24px;display:grid;gap:10px;justify-items:start}#level h3{font-size:21px;margin:0}#level p{font-size:16px;line-height:1.4;margin:0}#level div{display:flex;flex-wrap:wrap;gap:10px}#level button{background:#e4ecef;border-radius:14px;padding:8px 20px}#level [aria-pressed=true]{background:var(--coral);color:#3a0508}#level button:focus-visible{outline-color:var(--ink)}
+#online p{font-size:17px;line-height:1.45}#onote{font-weight:800;color:#ffe08a}#onote:empty{display:none}#opick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}#opick[hidden]{display:none}
+.ocard{background:#fff;color:var(--ink);border-radius:24px;padding:20px;display:grid;gap:12px;justify-items:start;align-content:start}.ocard[hidden]{display:none}.ocard h3{font-size:24px;margin:0}.ocard p{margin:0}.ocard label{font-size:17px}.ocard .alt{background:#d9eef2}.ocard button:focus-visible,.ocard input:focus-visible{outline:4px solid var(--ink);outline-offset:2px}
+#owait{margin:16px 0}#ocode{font:800 28px Nunito,sans-serif;letter-spacing:3px;text-transform:uppercase;width:100%;max-width:240px;padding:8px 12px;border:3px solid #9fb6c4;border-radius:14px;color:var(--ink);background:#fff}#online #oshow{font-size:clamp(40px,12vw,64px);line-height:1.1;letter-spacing:3px;user-select:all;-webkit-user-select:all}#online #oshow:empty{display:none}
+.oset{display:flex;flex-wrap:wrap;gap:8px}.oset button{background:#e4ecef;border-radius:14px;padding:8px 16px}.oset [aria-pressed=true]{background:var(--gold)}
+@media(max-width:640px){#opick{grid-template-columns:minmax(0,1fr)}}
 #mini{width:clamp(116px,24vw,180px);border:4px solid #fff;border-radius:14px;box-shadow:0 4px 0 #10244a55;pointer-events:none}
 #act{position:absolute;right:16px;bottom:22px}
 #toast{position:absolute;top:26%;left:16px;right:16px;text-align:center;font-size:clamp(28px,6vw,46px);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;opacity:0;pointer-events:none}
@@ -263,7 +268,7 @@ h1{user-select:none;-webkit-user-select:none}
 <div style="display:flex;flex-wrap:wrap;gap:12px"><button class="go" id="first"></button><button class="alt" id="toSaves">Saved games</button></div></div></div>
 <button id="mute"></button>
 </header>
-<section id="team"><div class="wrap"><div id="level"><h3 class="num">Battle level</h3><div role="group" aria-label="Battle level"><button data-lv="0">Normal</button><button data-lv="1">Advanced</button></div><p id="lvt"></p></div><h2 id="th"></h2><p id="tp"></p><div id="pals"></div><p id="homebtn" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px"><button class="go" id="toZoo2">See my creatures</button><button class="alt" id="toDress2">Dress up</button><button class="alt" id="toArcade">Shell Arcade</button></p></div></section>
+<section id="team"><div class="wrap"><div id="level"><h3 class="num">Battle level</h3><div role="group" aria-label="Battle level"><button data-lv="0">Normal</button><button data-lv="1">Advanced</button></div><p id="lvt"></p></div><h2 id="th"></h2><p id="tp"></p><div id="pals"></div><p id="homebtn" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:12px"><button class="go" id="toZoo2">See my creatures</button><button class="alt" id="toDress2">Dress up</button><button class="alt" id="toArcade">Shell Arcade</button><button class="alt" id="toOnline">Online battle</button></p></div></section>
 <section id="creatures"><div class="wrap"><h2 id="count"></h2><div id="ports"></div></div></section>
 <section id="big">
 <div><h2>Kraken boss battle</h2><p>The Kraken asks the facts from 3 to 12 that take you the longest. <span id="bw"></span></p><button class="alt" id="mix">Battle the Kraken</button></div>
@@ -323,6 +328,12 @@ h1{user-select:none;-webkit-user-select:none}
 
 <main id="scene" hidden><div id="film"></div><button id="skip">Skip</button><div id="cap"><p id="line" role="status"></p><div id="sbtn"></div></div></main>
 
+<main id="online" class="page" hidden><div class="wrap"><div class="bar2"><h2>Online battle</h2><button class="go" id="fromOnline">Back to menu</button></div>
+<p id="onote" role="status"></p>
+<div id="opick"><div class="ocard"><h3 class="num">Start a battle</h3><p>Pick the tables, then give your friend the code.</p><div class="oset" role="group" aria-label="Times tables to use"><button data-set="easy">0 to 5</button><button data-set="mid">2 to 9</button><button data-set="all">2 to 12</button></div><button class="go" id="omake">Get a code</button></div>
+<form class="ocard" id="ojoin"><h3 class="num">Join a friend</h3><label for="ocode">Type the code your friend gave you.</label><input id="ocode" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BCD 346"><button class="go">Join battle</button></form></div>
+<div id="owait" class="ocard" hidden><h3 class="num" id="owt"></h3><p id="oshow" class="num"></p><p id="owd"></p><button class="alt" id="ostop">Cancel</button></div>
+<p class="ofine">First to land 10 hits wins. Only a friend with your code can join, and there is no chat. Your friend sees your creature and its outfit, not your nickname.</p></div></main>
 <main id="play" hidden>
 <div id="stage">
 <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M12 0L2 70H18L26 0zM48 0L44 80H60L58 0zM78 0L86 70H98L90 0z" fill="#fff" opacity=".12"/><path d="M0 62Q10 40 20 54Q28 34 38 58Q50 44 60 60Q72 38 82 54Q92 42 100 58V100H0z" fill="#0b5d92" opacity=".4"/><path d="M0 76Q25 66 50 74T100 70V100H0z" fill="#0b5d92" opacity=".55"/></svg>
@@ -466,7 +477,7 @@ const dress=(k,l=S.look,box='-8 -14 136 136')=>{const f=fit[k],i='h'+uid++;retur
 const myName=()=>S.look.name||who(S.partner)[0];
 
 /* ---------- saved progress ---------- */
-const KEY='reef-battle-v1',blank=()=>({found:{},facts:{},best:0,mute:false,starter:'',partner:'',xp:0,boss:0,shells:[],pos:null,look:{hue:0,hat:'none',eyes:'none',trail:'bubbles',name:''},pace:[],since:0,teased:0,woke:false,fight:null,when:0,earned:0,spent:0,won:{},top:{},eggs:{},adv:false,ace:{}});
+const KEY='reef-battle-v1',blank=()=>({found:{},facts:{},best:0,mute:false,starter:'',partner:'',xp:0,boss:0,shells:[],pos:null,look:{hue:0,hat:'none',eyes:'none',trail:'bubbles',name:''},pace:[],since:0,teased:0,woke:false,fight:null,when:0,earned:0,spent:0,won:{},top:{},eggs:{},adv:false,ace:{},duels:0});
 // three saved games, each under its own key; the first keeps the original key
 const keyOf=i=>i?KEY+'-'+i:KEY;
 const load=i=>{try{const d=JSON.parse(localStorage.getItem(keyOf(i)));return d&&d.starter?Object.assign(blank(),d):null}catch(e){return null}};
@@ -483,6 +494,7 @@ const rules={
  shot:['Advanced: creatures fire after','10',{6:'6 seconds',10:'10 seconds',15:'15 seconds',20:'20 seconds',30:'30 seconds'}],
  story:['Kraken scenes when slowing down','on',{on:'On',off:'Off'}],
  arcade:['Shell Arcade','on',{on:'Open',off:'Closed'}],
+ online:['Online battles with friends','on',{on:'On',off:'Off'}],
  chart:['Times table chart on the secret page','on',{on:'Show',off:'Hide'}],
  wipe:['Players can erase saved games','on',{on:'Yes',off:'No'}]};
 const RULE={pin:''};for(const k in rules)RULE[k]=rules[k][1];
@@ -516,7 +528,9 @@ const beep=(notes,type='sine')=>{if(S.mute)return;try{ac??=new (window.AudioCont
 
 /* ---------- home ---------- */
 let G=null,timer;
-const show=v=>{for(const i of ['home','world','zoo','dressup','saves','arcade','secrets','admin','booth','scene','play','end'])$(i).hidden=i!==v};
+const show=v=>{for(const i of ['home','world','zoo','dressup','saves','arcade','secrets','admin','booth','scene','online','play','end'])$(i).hidden=i!==v;if(N&&!['online','play','end'].includes(v))netStop()};
+// the online battle in progress, if there is one
+let N=null;
 const pearls=n=>[1,2,3].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('');
 const nextPal=()=>[2,5,10,1,0,3,4,9,11,6,8,7,12].find(n=>!S.found[n]);
 const level=()=>1+Math.floor(S.xp/15);
@@ -546,7 +560,7 @@ function home(){
  let k=0,l=0;
  $('grid').innerHTML='<tr><th>×</th>'+range(TOP+1).map(b=>`<th scope="col">${b}</th>`).join('')+'</tr>'+range(TOP+1).map(a=>`<tr><th scope="row">${a}</th>`+range(TOP+1).map(b=>{const s=status(a,b);k+=s==='know';l+=s==='learn';return `<td class="${s}">${s?a*b:''}</td>`}).join('')+'</tr>').join('');
  $('kn').textContent=`${k} of 169 known`;$('ln').textContent=`${l} still practicing`;
- $('reset').textContent='Start over';$('reset').hidden=RULE.wipe==='off';$('toArcade').hidden=RULE.arcade==='off';
+ $('reset').textContent='Start over';$('reset').hidden=RULE.wipe==='off';$('toArcade').hidden=RULE.arcade==='off';$('toOnline').hidden=RULE.online==='off';
 }
 
 /* ---------- a battle ---------- */
@@ -591,7 +605,7 @@ function shoot(){
  if(down){G.lock=true;$('hint').hidden=true;$('paper').hidden=true;later(()=>finish(true),1400)}
  strike('foe','me',10,()=>{if(down)$('me').classList.add('out')});charge();
 }
-const hud=()=>{charge();$('ask4').hidden=$('openPaper').hidden=G.mode==='race';$('prog').hidden=G.mode!=='race';$('prog').textContent=`${Math.ceil(G.left)} s, ${G.hits} ${G.hits===1?'hit':'hits'}`};
+const hud=()=>{charge();$('ask4').hidden=$('openPaper').hidden=G.mode==='race'||G.mode==='net';$('prog').hidden=G.mode!=='race'&&G.mode!=='net';$('prog').textContent=G.mode==='net'?`${Math.ceil(G.left)} s`:`${Math.ceil(G.left)} s, ${G.hits} ${G.hits===1?'hit':'hits'}`};
 const add=(to,cls,txt,css)=>{const e=document.createElement('span');e.className=cls;e.textContent=txt;e.style.cssText=css||'';to.append(e);setTimeout(()=>e.remove(),cls.startsWith('shot')?380:1000)};
 const pulse=(id,c,ms)=>{$(id).classList.remove(c);void $(id).offsetWidth;$(id).classList.add(c);setTimeout(()=>$(id).classList.remove(c),ms)};
 // throw a move from one side to the other, then show the new health
@@ -628,7 +642,7 @@ function card(title,text,m=0,n=0,at=99,kind){
  $('ways').innerHTML=kind===undefined?'':waysFor(a,b).map(w=>`<button data-w="${w}" aria-pressed="${w===kind}">${ways[w]}</button>`).join('')+(kind?'':'<button data-w="x">Keep thinking</button>');
  $('hint').hidden=false;$('hint').scrollTop=0;
 }
-const tell=(a,b)=>card(`${a} × ${b} = ${a*b}`,G.mode==='race'?'':'Type it in to hit back.',a,b);
+const tell=(a,b)=>card(`${a} × ${b} = ${a*b}`,G.mode==='race'||G.mode==='net'?'':'Type it in to hit back.',a,b);
 function offer(){const [a,b]=G.queue[0];G.offered=true;card(`Stuck on ${a} × ${b}?`,G.adv?'Pick a strategy. While this card is open, the creature charges at half speed.':'Pick a strategy to work it out. It does not cost any health.',0,0,99,'')}
 function help(w){
  const [a,b]=G.queue[0],lo=Math.min(a,b),hi=Math.max(a,b);G.helped=true;G.offered=true;G.idle=0;
@@ -640,6 +654,7 @@ function help(w){
 }
 function submit(){
  if(!G||G.lock||G.typed==='')return;
+ if(G.mode==='net')return netAnswer();
  const [a,b,pts]=G.queue[0],race=G.mode==='race',me=[myName(),0,0,who(S.partner)[3]],foe=who(G.foe);
  if(+G.typed===a*b){
   const clean=!G.tries,dmg=clean?pts:Math.floor(pts/2),helped=G.helped;
@@ -699,6 +714,7 @@ let clock=performance.now();
 setInterval(()=>{
  const now=performance.now(),d=Math.min(.3,(now-clock)/1000);clock=now;
  if(!G||$('play').hidden||document.hidden)return;
+ if(G.mode==='net'){if(!G.lock)G.sec+=d;return}
  if(!G.lock){G.sec+=d;G.idle+=d;if(G.adv){G.charge+=d*($('hint').hidden&&$('paper').hidden?1:.5);if(G.charge>=+RULE.shot)shoot();else charge()}}
  if(G.mode==='race'){if($('hint').hidden){G.left-=d;if(G.left<=0){G.left=0;finish()}else hud()}}
  else if(!G.lock&&!G.offered&&+RULE.stall&&G.idle>=+RULE.stall&&$('hint').hidden&&$('paper').hidden)offer(); // stalled for 8 seconds
@@ -726,6 +742,138 @@ function finish(lost){
  $('acts').onclick=e=>{const k=e.target.dataset?.go;if(!k)return;k==='reef'?explore():start(g.mode,g.n)};
  beep(lost?[392,330,262]:[523,659,784,1047]);show('end');$('end').scrollTop=0;
 }
+
+/* ---------- online battles ----------
+ Two browsers talk straight to each other. One player starts and gets a code, the other types it in. The starter's browser
+ picks the questions and decides who won. Everything the other browser sends is checked, as it could be anything. */
+const NET={v:1,hits:10,secs:120,abc:'BCDFGHJKMNPQRTVWXY346789',sets:{easy:[0,5],mid:[2,9],all:[2,TOP]}};
+let netSet='mid',peerLib=null;
+const netHere=()=>/(^|\.)bluederbydesign\.com$/.test(location.hostname)||['localhost','127.0.0.1'].includes(location.hostname);
+const whole=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi;
+function netStop(){
+ const n=N;if(!n)return;N=null;clearInterval(n.beat);clearTimeout(n.wait);if(G?.mode==='net'){G=null;clearTimeout(timer);clearTimeout(hitT)}
+ if(n.conn?.open)try{n.conn.send({t:'bye'})}catch(e){}
+ setTimeout(()=>{try{n.peer?.destroy()}catch(e){}},250);
+}
+function online(note=''){
+ if(RULE.online==='off')return home();
+ netStop();G=null;show('online');$('owait').hidden=true;$('opick').hidden=!netHere();
+ $('onote').textContent=netHere()?note||(S.duels?`You have won ${S.duels} online ${S.duels===1?'battle':'battles'}.`:''):'Online battles work on the website: bluederbydesign.com/games';
+ for(const b of document.querySelectorAll('[data-set]'))b.setAttribute('aria-pressed',b.dataset.set===netSet);
+ scrollTo(0,0);
+}
+const waiting=(t,code,d)=>{$('onote').textContent='';$('opick').hidden=true;$('owait').hidden=false;$('owt').textContent=t;$('oshow').textContent=code;$('owd').textContent=d};
+// the connection library is only fetched when someone wants to play online
+const getPeer=()=>peerLib??=new Promise((ok,no)=>{const e=document.createElement('script');e.src='peerjs.min.js';e.onload=()=>window.Peer?ok(window.Peer):no();e.onerror=()=>{peerLib=null;e.remove();no()};document.head.append(e)});
+const newCode=()=>[...crypto.getRandomValues(new Uint32Array(6))].map(x=>NET.abc[x%NET.abc.length]).join('');
+const netWhy={'peer-unavailable':'No battle has that code. Check it with your friend.','browser-incompatible':'This browser cannot play online. Try a newer one.'};
+function netOpen(host,code){
+ netStop();const n=N={host,code,seen:0,hits:0,foeHits:0,on:false};
+ waiting(host?'Getting your code':'Looking for your friend','','One moment.');
+ const fail=t=>{if(N===n)online(t)};
+ n.wait=setTimeout(()=>fail('Could not connect. Some school and work networks block online games.'),25000);
+ getPeer().then(Peer=>{
+  if(N!==n)return;
+  const p=n.peer=host?new Peer('reefbattle-'+code):new Peer();
+  p.on('error',e=>{if(N!==n||n.on)return;if(host&&e.type==='unavailable-id')return netOpen(true,newCode());fail(netWhy[e.type]||'Could not connect. Check the internet and try again.')});
+  p.on('open',()=>{
+   if(N!==n)return;
+   if(host){clearTimeout(n.wait);waiting('Your battle code',code.slice(0,3)+' '+code.slice(3),'Your friend picks Online battle, types this code and joins. Keep this page open.');}
+   else netLink(n,p.connect('reefbattle-'+code,{reliable:true,serialization:'json'}));
+  });
+  if(host)p.on('connection',c=>{if(N!==n||n.conn){c.on('open',()=>{try{c.send({t:'full'})}catch(e){}setTimeout(()=>c.close(),300)});return}netLink(n,c)});
+ }).catch(()=>fail('Could not load online play. Check the internet and try again.'));
+}
+const netSend=m=>{try{if(N?.conn?.open)N.conn.send(m)}catch(e){}};
+const netMe=()=>({v:NET.v,k:String(S.partner),lv:level(),hue:S.look.hue,hat:S.look.hat,eyes:S.look.eyes});
+function netLink(n,c){
+ n.conn=c;
+ c.on('open',()=>{if(N!==n)return;n.seen=Date.now();if(!n.host)netSend({t:'hi',me:netMe()});clearInterval(n.beat);n.beat=setInterval(()=>netTick(n),1000)});
+ c.on('data',m=>{if(N===n&&m&&typeof m==='object'){n.seen=Date.now();netGot(n,m)}});
+ const gone=()=>{if(N!==n||n.conn!==c)return;if(n.on||n.foe)netGone(n);else if(n.host){clearInterval(n.beat);n.conn=null}else online('Your friend is not there any more.')};
+ c.on('close',gone);c.on('error',gone);
+}
+// only known creatures, hats and glasses, and a plain number for the colour
+function netFoe(m){
+ if(!m||typeof m!=='object'||typeof m.k!=='string'||m.k==='boss'||!Object.hasOwn(cast,m.k))return null;
+ return {k:m.k,lv:whole(m.lv,1,99999)?m.lv:1,look:{hue:whole(m.hue,-360,360)?m.hue:0,hat:typeof m.hat==='string'&&Object.hasOwn(hats,m.hat)?m.hat:'none',eyes:typeof m.eyes==='string'&&Object.hasOwn(specs,m.eyes)?m.eyes:'none'}};
+}
+function netGot(n,m){
+ if(m.t==='bye')return netGone(n);
+ if(m.t==='full')return online('Someone has already joined that battle.');
+ if(m.t==='hi'&&n.host&&!n.foe){
+  const f=netFoe(m.me);if(!f||m.me.v!==NET.v){netSend({t:'old'});setTimeout(()=>{if(N===n)online('Your games do not match. Both players should refresh the page.')},400);return}
+  n.foe=f;return netDeal(n);
+ }
+ if(m.t==='old')return online('Your games do not match. Both players should refresh the page.');
+ if(m.t==='go'&&!n.host&&!n.on){
+  const f=netFoe(m.me),q=m.q;if(!f||m.me.v!==NET.v||!Array.isArray(q)||q.length!==60||!q.every(x=>Array.isArray(x)&&x.length===2&&whole(x[0],0,TOP)&&whole(x[1],0,TOP)))return online('Your games do not match. Both players should refresh the page.');
+  n.foe=f;return netBegin(n,q.map(x=>[x[0],x[1]]));
+ }
+ if((m.t==='hit'||m.t==='beat')&&n.on&&m.r===n.round&&whole(m.h,0,NET.hits)&&m.h>n.foeHits){
+  const by=m.h-n.foeHits;n.foeHits=m.h;if(G?.mode==='net'){G.mine=100-10*n.foeHits;strike('foe','me',10*by);say(`${who(n.foe.k)[0]} used ${who(n.foe.k)[3]}!`)}
+  if(n.host&&n.foeHits>=NET.hits)netEnd(n,'g');return;
+ }
+ if(m.t==='end'&&!n.host&&n.on&&m.r===n.round&&['h','g','tie'].includes(m.w))return netDone(n,m.w==='tie'?'tie':m.w==='g'?'win':'lose');
+ if(m.t==='again'&&!n.on&&n.foe){n.foeAgain=true;if(n.host&&n.again)netDeal(n);else if($('oagain'))$('em').textContent=`${who(n.foe.k)[0]} wants to battle again!`}
+}
+function netDeal(n){
+ const [lo,hi]=NET.sets[netSet],q=[];while(q.length<60){const x=[lo+R(hi-lo+1),lo+R(hi-lo+1)],l=q[q.length-1];if(l&&l[0]===x[0]&&l[1]===x[1]||Math.min(...x)<2&&Math.random()<.7)continue;q.push(x)}
+ netSend({t:'go',me:netMe(),q});netBegin(n,q);
+}
+function netBegin(n,q){
+ clearTimeout(n.wait);clearTimeout(timer);clearTimeout(hitT);try{n.peer.disconnect()}catch(e){} // the code stops working once two players have met
+ Object.assign(n,{on:true,hits:0,foeHits:0,round:(n.round||0)+1,again:false,foeAgain:false,from:Date.now()+3000});
+ G={mode:'net',queue:q,foe:n.foe.k,hp:100,max:100,mine:100,mmax:100,hits:0,typed:'',tries:0,streak:0,missed:[],lock:true,left:NET.secs,sec:0,idle:0,adv:false,charge:0};
+ paperOut=false;$('hint').hidden=$('paper').hidden=true;show('play');$('stage').className='';$('me').className='mon';$('me').firstChild.innerHTML=dress(S.partner);
+ newFoe();$('foe').firstChild.innerHTML=dress(n.foe.k,n.foe.look);$('fn').textContent=`${who(n.foe.k)[0]}, level ${n.foe.lv}`;
+ $('ans').className='';$('ans').textContent='';say('Your friend is here. Get ready!');
+ const g=G,count=k=>{if(G!==g)return;if(!k){say('Go!');beep([660,880]);return netAsk()}$('q').textContent=k;beep([440]);later(()=>count(k-1),1000)};count(3);
+}
+function netAsk(){const [a,b]=G.queue[0];G.typed='';G.lock=false;G.sec=0;$('q').textContent=`${a} × ${b}`;$('hint').hidden=true;$('ans').className='';draw()}
+function netAnswer(){
+ const n=N,[a,b]=G.queue.shift(),ok=+G.typed===a*b;G.queue.push([a,b]);G.lock=true;note(a,b,G.sec);mark(a,b,ok);
+ if(ok){
+  G.streak++;G.hits++;n.hits=Math.min(NET.hits,n.hits+1);S.xp++;save();G.hp=100-10*n.hits;$('ans').className='ok';say(G.streak>=3?`${G.streak} in a row! Super ${who(S.partner)[3]}!`:`${myName()} used ${who(S.partner)[3]}!`);
+  strike('me','foe',10);netSend({t:'hit',h:n.hits,r:n.round});
+  if(n.hits>=NET.hits){if(n.host)netEnd(n,'h');return} // the starter's browser says who was first
+  later(netAsk,480);
+ }else{G.streak=0;if(!G.missed.some(m=>fk(...m)===fk(a,b)))G.missed.push([a,b]);beep([220,180],'triangle');say('Missed! Look at this one.');tell(a,b);later(()=>{say('');netAsk()},2000)}
+}
+function netTick(n){
+ if(N!==n)return;netSend({t:'beat',h:n.hits,r:n.round||0});
+ if(Date.now()-n.seen>12000){if(n.on||n.foe)return netGone(n);if(n.host){clearInterval(n.beat);const c=n.conn;n.conn=null;try{c.close()}catch(e){}return}return online('The connection was lost. Try again.')}
+ if(!n.on||!G)return;G.left=Math.max(0,Math.min(NET.secs,NET.secs-(Date.now()-n.from)/1000));hud();
+ if(n.host&&G.left<=0)netEnd(n,n.hits>n.foeHits?'h':n.hits<n.foeHits?'g':'tie');
+ else if(!n.host&&Date.now()-n.from>(NET.secs+15)*1000)netGone(n);
+}
+function netEnd(n,w){if(!n.on)return;netSend({t:'end',w,r:n.round});netDone(n,w==='tie'?'tie':w==='h'?'win':'lose')}
+function netDone(n,how){
+ if(!n.on)return;n.on=false;const g=G,f=who(n.foe.k)[0];G.lock=true;G.typed='';clearTimeout(timer);
+ if(how!=='tie')$(how==='win'?'foe':'me').classList.add('out');say(how==='win'?`${f} is out of energy!`:how==='lose'?`${f} got there first!`:'Time is up!');
+ later(()=>{if(N!==n&&G!==g)return;netCard(n,g,how)},1300);
+}
+function netCard(n,g,how){
+ const f=who(n.foe.k)[0],m=g.missed,pay=(how==='win'?4:how==='tie'?2:1)*RULE.pay;clearTimeout(hitT);G=null;S.earned+=pay;if(how==='win'){S.duels++;wonAt=performance.now()}save();
+ $('ep').hidden=true;$('pic').innerHTML=how==='lose'?dress(n.foe.k,n.foe.look):dress(S.partner);$('et').textContent=how==='win'?'You won the battle!':how==='tie'?'It is a tie!':`${f} won this time`;
+ $('ed').textContent=`You landed ${count(n.hits).replace(/shell/,'hit')}. Your friend landed ${count(n.foeHits).replace(/shell/,'hit')}.`;
+ $('em').textContent=m.length?'Ones to practice: '+m.map(([a,b])=>`${a} × ${b} = ${a*b}`).join(',  '):'';$('er').textContent=`You earned ${count(pay)} for the Shell Arcade.`;
+ $('acts').innerHTML='<button class="go" id="oagain" data-go="again">Battle again</button><button class="alt" data-go="reef">Keep exploring</button>';
+ $('acts').onclick=e=>{const k=e.target.dataset?.go;if(k==='reef')return explore();if(k!=='again')return;if(N!==n)return online();n.again=true;netSend({t:'again'});$('oagain').disabled=true;$('oagain').textContent='Waiting for your friend';if(n.host&&n.foeAgain)netDeal(n)};
+ beep(how==='lose'?[392,330,262]:[523,659,784,1047]);show('end');$('end').scrollTop=0;
+ if(N!==n||n.left){netStop();netLeft()}else if(n.foeAgain)$('em').textContent=`${f} wants to battle again!`;
+}
+const netLeft=()=>{$('em').textContent='Your friend has left.';const b=$('oagain');if(b){b.disabled=false;b.textContent='New online battle'}};
+function netGone(n){
+ if(N!==n)return;const mid=n.on,card=!mid&&!$('end').hidden;
+ if(!mid&&G){n.left=true;return} // the battle is over and its result is about to show
+ netStop();if(card)netLeft();else online(mid?'The battle stopped because the connection was lost or your friend left.':'Your friend is not there any more.');
+}
+$('omake').onclick=()=>{if(!S.starter)return home();netOpen(true,newCode())};
+$('ojoin').onsubmit=e=>{e.preventDefault();if(!S.starter)return home();const c=$('ocode').value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length!==6||[...c].some(x=>!NET.abc.includes(x))){$('onote').textContent='A code has 6 letters and numbers. Check it with your friend.';return}$('ocode').blur();netOpen(false,c)};
+document.querySelector('.oset').onclick=e=>{const k=e.target.dataset.set;if(!k)return;netSet=k;for(const b of document.querySelectorAll('[data-set]'))b.setAttribute('aria-pressed',b.dataset.set===k)};
+$('ostop').onclick=()=>online();$('fromOnline').onclick=()=>home();
+addEventListener('pagehide',()=>netStop());
 
 /* ---------- the open reef ---------- */
 const W=3800,H=2200;
@@ -1252,7 +1400,7 @@ function unpack(t){
  o.starter=d.starter;for(const i of range(TOP+1))if(d.found?.[i])o.found[i]=Math.max(1,int(d.found[i],3));
  o.partner=d.partner===o.starter||o.found[d.partner]?String(d.partner):o.starter;
  for(let a=0;a<=TOP;a++)for(let b=a;b<=TOP;b++){const f=d.facts?.[a+'x'+b];if(f){o.facts[a+'x'+b]={run:int(f.run),miss:int(f.miss)};if(f.t!==undefined)o.facts[a+'x'+b].t=num(f.t,45)}}
- o.best=int(d.best);o.xp=int(d.xp);o.boss=int(d.boss);o.mute=!!d.mute;o.since=int(d.since);o.teased=int(d.teased);o.woke=!!d.woke;o.adv=!!d.adv;for(const k of [...range(TOP+1),'boss'])if(d.ace?.[k])o.ace[k]=1;for(const k of Object.keys(eggs))if(d.eggs?.[k])o.eggs[k]=1;o.earned=int(d.earned);o.spent=int(d.spent);for(const k of Object.keys(games)){if(d.won?.[k])o.won[k]=1;if(d.top?.[k])o.top[k]=int(d.top[k],999999)}
+ o.best=int(d.best);o.xp=int(d.xp);o.boss=int(d.boss);o.mute=!!d.mute;o.since=int(d.since);o.teased=int(d.teased);o.woke=!!d.woke;o.adv=!!d.adv;o.duels=Number.isSafeInteger(d.duels)&&d.duels>0?Math.min(d.duels,99999):0;for(const k of [...range(TOP+1),'boss'])if(d.ace?.[k])o.ace[k]=1;for(const k of Object.keys(eggs))if(d.eggs?.[k])o.eggs[k]=1;o.earned=int(d.earned);o.spent=int(d.spent);for(const k of Object.keys(games)){if(d.won?.[k])o.won[k]=1;if(d.top?.[k])o.top[k]=int(d.top[k],999999)}
  if(Array.isArray(d.shells))o.shells=[...new Set(d.shells.filter(i=>Number.isInteger(i)&&i>=0&&i<40))];
  if(Array.isArray(d.pace))o.pace=d.pace.slice(-24).map(v=>num(v,45));
  if(Array.isArray(d.pos))o.pos=[Math.max(50,num(d.pos[0],W-50)),Math.max(70,num(d.pos[1],H-40))];
@@ -1311,11 +1459,12 @@ function wake(){
 $('pals').onclick=e=>{const k=e.target.closest('.pal')?.dataset.p;if(!k)return;const isNew=!S.starter;if(isNew)S.starter=k;S.partner=k;save();beep([440,660]);home();if(isNew)explore();else document.querySelector(`[data-p="${k}"]`).focus()};
 $('pad').innerHTML=[1,2,3,4,5,6,7,8,9,0].map(d=>`<button class="d num" data-k="${d}">${d}</button>`).join('')+'<button class="alt" data-k="del">Erase</button><button class="go" data-k="go">Attack!</button>';
 $('pad').onclick=e=>{const k=e.target.dataset.k;if(k)press(k)};
+$('toOnline').onclick=()=>online();
 $('ports').onclick=e=>{const b=e.target.closest('.port');if(b)start('table',+b.dataset.n)};
 $('first').onclick=()=>{if(S.starter&&S.fight){G=S.fight;enter()}else explore()};
 $('level').onclick=e=>{const v=e.target.dataset.lv;if(v!==undefined)setLevel(v==='1')};
 $('lvl2').onclick=()=>{setLevel(!S.adv);toast(S.adv?'Advanced: answer fast or creatures fire!':'Normal: take your time');$('lvl2').blur()};
-$('mix').onclick=()=>start('mix');$('race').onclick=()=>start('race');$('quit').onclick=()=>explore();$('ask4').onclick=()=>{if(!G||G.lock)return;if($('hint').hidden){offer();$('ask4').blur()}else if(!G.tries)$('hint').hidden=true};
+$('mix').onclick=()=>start('mix');$('race').onclick=()=>start('race');$('quit').onclick=()=>G?.mode==='net'?online('You left the battle.'):explore();$('ask4').onclick=()=>{if(!G||G.lock)return;if($('hint').hidden){offer();$('ask4').blur()}else if(!G.tries)$('hint').hidden=true};
 $('ways').onclick=e=>{const w=e.target.dataset.w;if(!w||!G||G.lock)return;if(w==='x'){$('hint').hidden=true;G.idle=0}else help(w);document.activeElement?.blur?.()};
 $('mute').onclick=()=>{S.mute=!S.mute;save();$('mute').textContent=S.mute?'Sound is off':'Sound is on';beep([523])};
 $('reset').onclick=()=>{if($('reset').textContent==='Start over'){$('reset').textContent='Tap again to erase all progress';return}S={...blank(),mute:S.mute};save();home()};
@@ -1326,7 +1475,7 @@ addEventListener('keydown',e=>{
  else if(e.key==='Enter'&&!e.target.closest?.('#hud,#ways,#tools')){e.preventDefault();if(!e.repeat)press('go')}
 });
 const hot=window.claude?.hot;
-hot?.snapshot?.(()=>({G,reef:!$('world').hidden}));
+hot?.snapshot?.(()=>({G:N?null:G,reef:!$('world').hidden}));
 const boot=d=>{home();if(d?.G?.queue){G=d.G;enter()}else if(d?.reef&&S.starter)explore()};
 hot?.ready?hot.ready(boot):boot(hot?.data);
 }
