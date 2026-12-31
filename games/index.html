@@ -153,7 +153,11 @@ td{background:#2a3b7a}
 @media(max-width:640px){.stalls2{grid-template-columns:minmax(0,1fr)}}
 @media(max-aspect-ratio:1/1){#duo:not(.flat) #dmid{padding-right:88px}#rope{width:min(100%,520px)}.score{gap:18px}.score span{gap:4px}}
 @media(min-aspect-ratio:1/1){#duo{flex-direction:row}#dA{rotate:none}#duo.flat .picks,.picks{grid-template-columns:repeat(2,minmax(0,1fr))}#dmid{max-width:46vw}#rope{width:min(38vw,460px)}#board{width:min(46vw - 24px,86vh,520px)}#board.deal{width:min(46vw - 24px,110vh,560px)}.tbar{width:84px}#duo:not(.flat) #dmid{min-width:108px}#dquit{top:auto!important;bottom:10px;right:50%;translate:50% 0!important}#duo.flat #dquit{right:8px;translate:none!important}}
-#mini{width:clamp(116px,24vw,180px);border:4px solid #fff;border-radius:14px;box-shadow:0 4px 0 #10244a55;pointer-events:none}
+#mini{width:clamp(116px,24vw,180px);border:4px solid #fff;border-radius:14px;display:block}
+#openMap{pointer-events:auto;position:relative;padding:0;background:none;border-radius:14px;box-shadow:0 4px 0 #10244a55;justify-self:start}#openMap span{position:absolute;left:8px;top:8px;background:#fff;color:var(--ink);border-radius:8px;padding:0 8px;font-size:14px;line-height:1.5}
+.over{position:absolute;inset:0;z-index:6;background:#0b1440c9;display:grid;place-items:center;padding:12px;overflow:auto}.over[hidden]{display:none}.over>div{background:#fff;color:var(--ink);border-radius:26px;padding:18px;display:grid;gap:10px;width:min(100%,860px)}.over button:focus-visible{outline-color:var(--ink)}
+#chestbox>div{max-width:420px;justify-items:center;text-align:center}#cq{font-size:52px;line-height:1.1}#cn{min-height:1.5em;font-weight:800}#chestbox .alt{background:#d9eef2}#chestbox .picks button{background:#ffe9ae}
+.arow{display:flex;justify-content:space-between;align-items:center;gap:10px}#amap{width:100%;max-width:calc((100dvh - 290px)*1.4545);min-width:min(100%,280px);justify-self:center;border-radius:14px;display:block;cursor:pointer}#agos{display:flex;flex-wrap:wrap;gap:7px;max-height:150px;overflow:auto}#agos button{background:#d9eef2;color:var(--ink);border-radius:12px;padding:6px 12px;font-size:15px}
 #act{position:absolute;right:16px;bottom:22px}
 #toast{position:absolute;top:26%;left:16px;right:16px;text-align:center;font-size:clamp(28px,6vw,46px);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;opacity:0;pointer-events:none}
 #toast.on{animation:toast 2.6s}
@@ -313,8 +317,10 @@ h1{user-select:none;-webkit-user-select:none}
 <main id="world" hidden>
 <canvas id="reef" aria-label="The reef. Swim with the arrow keys, or touch where you want to go. Every battle can also be started from the menu."></canvas>
 <div id="top"><button id="menu">Menu</button><button id="toZoo">My creatures</button><button id="toDress">Dress up</button><button id="saveNow">Save</button><span id="quest"></span></div>
-<div id="low"><button id="lvl2"></button><span id="sh"></span><canvas id="mini" width="360" height="208" aria-hidden="true"></canvas></div>
+<div id="low"><button id="lvl2"></button><span id="sh"></span><button id="openMap" aria-label="Open the map"><canvas id="mini" width="360" height="208" aria-hidden="true"></canvas><span>Map</span></button></div>
 <div id="toast" class="num" role="status"></div><button class="go" id="act" hidden></button>
+<div id="chestbox" class="over" hidden><div><h2>A locked chest!</h2><p class="num" id="cq"></p><div class="picks" id="cp"></div><p id="cn" role="status"></p><button class="alt" id="cshut">Not now</button></div></div>
+<div id="atlas" class="over" hidden><div><div class="arow"><h2>Reef map</h2><button class="go" id="ashut">Close</button></div><canvas id="amap" width="1280" height="880" aria-hidden="true"></canvas><p id="acount"></p><p><b>Swim straight to a place you have found:</b></p><div id="agos"></div></div></div>
 </main>
 
 <main id="zoo" class="page" hidden><div class="wrap"><div class="bar2"><h2 id="zt"></h2><button class="go" data-back>Back to the reef</button></div><div id="tank"></div><div id="info" aria-live="polite"></div><h2 id="ht2" style="margin-top:26px;font-size:24px"></h2><div id="hiding"></div></div></main>
@@ -521,7 +527,7 @@ const dress=(k,l=S.look,box='-8 -14 136 136')=>{const f=fit[k],i='h'+uid++;retur
 const myName=()=>S.look.name||who(S.partner)[0];
 
 /* ---------- saved progress ---------- */
-const KEY='reef-battle-v1',blank=()=>({found:{},facts:{},best:0,mute:false,starter:'',partner:'',xp:0,boss:0,shells:[],pos:null,look:{hue:0,hat:'none',eyes:'none',trail:'bubbles',name:''},pace:[],since:0,teased:0,woke:false,fight:null,when:0,earned:0,spent:0,won:{},top:{},eggs:{},adv:false,ace:{},duels:0,pp:0,pt:0,day:{d:'',p:[0,0,0],k:[0,0,0]}});
+const KEY='reef-battle-v1',blank=()=>({found:{},facts:{},best:0,mute:false,starter:'',partner:'',xp:0,boss:0,shells:[],pos:null,look:{hue:0,hat:'none',eyes:'none',trail:'bubbles',name:''},pace:[],since:0,teased:0,woke:false,fight:null,when:0,earned:0,spent:0,won:{},top:{},eggs:{},adv:false,ace:{},duels:0,at:null,seen:[],went:{},marks:{},chests:[],pp:0,pt:0,day:{d:'',p:[0,0,0],k:[0,0,0]}});
 // three saved games, each under its own key; the first keeps the original key
 const keyOf=i=>i?KEY+'-'+i:KEY;
 const load=i=>{try{const d=JSON.parse(localStorage.getItem(keyOf(i)));return d&&d.starter?Object.assign(blank(),d):null}catch(e){return null}};
@@ -1167,7 +1173,7 @@ $('ostop').onclick=()=>online();$('fromOnline').onclick=()=>home();
 addEventListener('pagehide',()=>netStop());
 
 /* ---------- the open reef ---------- */
-const W=3800,H=2200;
+const W=16000,H=11000,FX=32,FY=22; // FX by FY squares of 500 remember what has been explored
 // each place: centre, radius, ground, darker ground, scenery
 const places={
 home:[1500,1080,250,'Home Cove','#f8e2ae','#dcbf80',['coral:#ff8fa3','kelp:#4ecb8a']],
@@ -1186,6 +1192,23 @@ home:[1500,1080,250,'Home Cove','#f8e2ae','#dcbf80',['coral:#ff8fa3','kelp:#4ecb
 12:[3380,1880,270,'Dozen Dunes','#e9dfae','#bfb27c',['rock:#a59a68','kelp:#8fae4a','coral:#ff8f4a']],
 boss:[2700,1890,260,'Kraken Trench','#54407f','#36265c',['rock:#4b3a78','ice:#d9507f','anem:#b02a63']]};
 const roads=[['home',2],['home',5],['home',1],['home',0],[2,6],[2,3],[5,9],[5,4],[0,8],[0,7],[7,'boss'],[9,10],[4,11],[11,12],[12,'boss']];
+// the islands are written down on a small 3800 by 2200 plan, then spread out over the whole ocean
+for(const p of Object.values(places)){p[0]=Math.round(p[0]*W/3800);p[1]=Math.round(p[1]*H/2200);p[2]=Math.round(p[2]*1.35)}
+const HX=places.home[0],HY=places.home[1];
+// the open water between them: name, centre, sea floor, what grows there, dark or not
+const zones=[
+ ['Sunny Shallows',6300,5500,[92,201,207],['coral:#ff9d8a','kelp:#4ecb8a','rock:#7fa9b8','anem:#f6b8ff']],
+ ['Kelp Forest',9900,6900,[58,157,132],['kelp:#2f8f5f','kelp:#3fae6a','kelp:#56c07a','rock:#6a8f7a']],
+ ['Rainbow Reef',3500,4000,[126,196,200],['coral:#ff6f9c','coral:#ffd12e','coral:#8b7cff','anem:#ff9f43','coral:#4ecbaa']],
+ ['Frozen Sea',6300,1300,[176,222,236],['ice:#c4efff','ice:#e8f9ff','ice:#a8e4ff','rock:#9fc3dc']],
+ ['Fire Flats',2900,9300,[158,118,122],['vent:#7a4640','vent:#94584c','rock:#6e5058','coral:#ff7a4a']],
+ ['Sunken City',8600,9700,[92,146,178],['pillar:#e6dfc8','pillar:#cfc6aa','rock:#8d9aa2','kelp:#4a9c8a']],
+ ['Twilight Deep',11200,1700,[58,72,142],['anem:#2fe0c8','anem:#ff7bd5','rock:#4a4f8e','coral:#6f8bff'],1],
+ ['Golden Dunes',14200,8400,[214,199,142],['rock:#c2a465','pillar:#d9b978','coral:#ff9a4f','kelp:#a7b34e']],
+ ['Jelly Drift',1500,1900,[160,156,214],['anem:#dba0ff','anem:#ffb3e2','coral:#b07cff','ice:#ffd0f5']],
+ ['Crystal Caves',14100,3600,[112,170,214],['ice:#9fb8ff','ice:#d5a8ff','ice:#8ff0e0','rock:#6d7fb0']]];
+// big things to discover, one in each part of the sea
+const marks={light:['Old Lighthouse',7500,6500],grandkelp:['Grandfather Kelp',9900,7000],clam:['Giant Clam',3300,4300],arch:['Ice Arch',7700,1100],volcano:['Bubbling Volcano',1500,9400],temple:['Lost Temple',7600,10000],whale:['Whale Bones',9500,900],pyramid:['Sand Pyramid',15000,7600],lamp:['Moon Lamp',900,3900],crystal:['Crystal Tower',12600,3900]};
 const scenery={
 coral:c=>L('M50 94V52M50 78L24 56V32M50 66L78 48V24M50 56V14M24 46L10 36M78 38L92 30',c,9,'#00000055')+line('M50 90V54M50 76L24 55V34M50 64L78 47V26M50 54V16',c,6),
 kelp:c=>['M30 96Q8 70 26 48 34 28 20 8 48 26 42 52 32 74 44 96z','M52 96Q40 60 54 36 58 16 50-4 76 22 68 48 58 72 66 96z','M72 96Q66 74 80 58 88 44 84 28 102 52 92 72 84 82 86 96z'].map(d=>C(d,c,'#1d6e4a',-6,-2)).join(''),
@@ -1198,37 +1221,70 @@ flag:()=>L('M34 98V2','#fff',5)+C('M37 4Q58-6 74 6T100 6V50Q86 60 70 50T37 48z',
 house:()=>C('M14 96Q4 30 50 16 96 30 86 96z','#ff9f8a','#d9604f',-7,-5)+line('M50 18V40M30 28L38 50M70 28L62 50','#fff',3)+C('M38 96V72Q38 58 50 58T62 72V96z','#6b3f5e','#4a2643',-2,-2)+C(oval(24,68,7,7),'#fff3a8','#ffd257',-1,-1)+C(oval(76,68,7,7),'#fff3a8','#ffd257',-1,-1)+C('M50 16V-6L68 0 50 6z','#4aa8ff','#246fd0'),
 urchin:()=>range(14).map(i=>`<g transform="rotate(${i*25.7} 50 50)">${C('M43 26L50 0 57 26z','#7d4bc0','#4a2780',-2,0)}</g>`).join('')+C(oval(50,50,28,28),'#8f5bd6','#53309a')+line('M34 42l12 5M66 42l-12 5')+el(42,51,4,5,'#fff')+el(58,51,4,5,'#fff')+el(42,52,2,3,INK)+el(58,52,2,3,INK)+line('M42 65q8-6 16 0'),
 arcade:()=>C('M10 96V44H90V96z','#8b5cf0','#5531a8',-6,-4)+C('M2 46L14 14H86L98 46z','#ff8fc0','#e0508f',-2,-5)+line('M28 16L24 44M50 16V44M72 16L76 44','#fff',5)+C('M36 96V66H64V96z','#3a2f5e','#231a40',-2,-2)+C(oval(22,66,8,8),'#ffe14d','#e8a91c',-1,-1)+C(oval(78,66,8,8),'#7fe9ff','#2f8fd0',-1,-1)+C('M50 12L36 2Q36-12 50-12T64 2z','#ffd9ec','#ff8fc0',-2,-2)+line('M50 9V-9M46 7L41-6M54 7L59-6','#d9508f',2),
+pillar:c=>C('M24 96V34H76V96z',c,'#7d7766',-8,0)+C('M14 36V20H86V36z',c,'#7d7766',-3,-4)+C('M16 98V86H84V98z',c,'#7d7766',-3,-3)+line('M38 42V82M50 42V82M62 42V82','#00000030',4),
+chest:c=>c?C('M10 92V56H90V92z','#b4733a','#7a4722',-4,-4)+C('M12 56L20 22H80L88 56z','#7a4722','#4c2a14',-2,-3)+el(50,56,32,7,'#ffd23f')+star(36,46,9)+star(62,44,7)+line('M30 60V90M70 60V90','#ffd23f',5):C('M10 92V54H90V92z','#c9803f','#8a5227',-4,-4)+C('M8 56Q8 24 50 24T92 56z','#d9934c','#9a5f2e',-4,-5)+line('M28 30V90M72 30V90','#ffd23f',6)+C('M40 50H60V72H40z','#ffe14d','#d9951a',-2,-2)+el(50,60,4,5,INK),
+mark:k=>({
+light:()=>C('M34 96L40 26H60L66 96z','#fff','#c9d3ea',-5,0)+P('M37.500 56L39 40H61L62.500 56zM35 86L36.300 71H63.700L65 86z','#ff5a4e')+C('M36 26V10H64V26z','#ffe14d','#f0a51e',-3,-3)+C('M32 12L50-8 68 12z','#ff5a4e','#b52c2a',-2,-3)+P('M66 18L104 4V32zM34 18L-4 4V32z','#ffe14d',.35)+C('M16 98Q50 84 84 98z','#8a97a8','#5a6678',-3,-3),
+grandkelp:()=>['M50 98Q20 70 36 44 44 20 34-6 58 14 56 42 50 70 62 98z','M36 98Q4 76 14 48 18 28 6 12 32 28 32 52 32 76 48 98z','M64 98Q96 78 88 50 82 32 96 14 70 28 68 54 66 78 52 98z'].map((d,i)=>C(d,['#4fbf7a','#3fa869','#5fcf86'][i],'#1d6e4a',-5,-2)).join('')+el(44,56,4,5,'#fff')+el(57,56,4,5,'#fff')+el(44,57,2,3,INK)+el(57,57,2,3,INK)+line('M40 68Q50 76 61 68')+line('M37 49l9 2M64 49l-9 2'),
+clam:()=>C('M6 62Q0 20 26 26 32 4 50 14 68 4 74 26 100 20 94 62z','#b99cff','#7a5cc8',-3,-5)+C('M10 62Q50 48 90 62 50 80 10 62z','#ff9ec4','#d9608f',0,-4)+C(oval(50,58,12,12),'#fff','#d5dcf5',-3,-3)+C('M6 62Q26 78 50 74T94 62Q96 96 50 98T6 62z','#cdb6ff','#8a6cd8',-3,-5),
+arch:()=>C('M4 96Q2 6 50 2T96 96H70Q74 40 50 38T30 96z','#d8f4ff','#8fc4e6',-6,-4)+line('M16 70Q18 26 44 16','#fff',5)+C('M28 40L33 62 38 38zM60 38L65 58 70 42z','#eefaff','#a8d8f0',-1,-1),
+volcano:()=>C('M2 98Q24 66 34 30H66Q76 66 98 98z','#8a4f48','#4e2830',-9,-4)+C(oval(50,30,17,7),'#ffcf3f','#ff5b2d',0,-3)+line('M42 34Q38 50 44 58M58 34Q64 52 56 66','#ff8a2d',6)+el(42,8,8,8,'#fff',.45)+el(58,-3,10,10,'#fff',.35)+el(50,18,6,6,'#fff',.5),
+temple:()=>C('M4 98V86H96V98z','#d9cfb0','#9a8f70',-3,-3)+[16,38,62,84].map(x=>C(`M${x-7} 88V38H${x+7}V88z`,'#efe7cd','#b0a582',-4,0)).join('')+C('M2 38L50 6 98 38z','#e6dcbd','#a59a78',-4,-4)+star(50,26,9,'#3fb5e8')+line('M8 40H92','#fff',3)+C('M44 88V62Q50 54 56 62V88z','#4a5a78','#2b3650',-1,-1),
+whale:()=>L('M8 90Q30 72 60 74T98 90','#f4ecd8',9)+[24,38,52,66].map((x,i)=>L(`M${x} ${80-i%2*3}Q${x-10} 40 ${x+8} ${20+i*4}`,'#f4ecd8',6)).join('')+C('M66 78Q64 50 86 50 104 54 102 78 88 90 66 78z','#fff8e6','#cfc3a2',-3,-4)+el(88,66,5,6,INK),
+pyramid:()=>C('M0 98L50 4 100 98z','#f0cf7d','#c0964a',-14,0)+line('M34 34H66M22 58H78M10 80H90M50 34V58M36 58V80M64 58V80','#00000030',3)+C('M42 98V80Q50 70 58 80V98z','#5a3f2a','#3a2616',-1,-1)+star(50,20,8,'#fff'),
+lamp:()=>C('M44 98V60H56V98z','#8d7bd0','#5a4a9a',-3,0)+C('M28 98Q50 84 72 98z','#8d7bd0','#5a4a9a',-3,-3)+el(50,32,46,46,'#fff6b8',.3)+C(oval(50,32,30,30),'#fff3a8','#ffd257',-5,-5)+el(40,24,6,6,'#e8b93f',.6)+el(60,40,8,8,'#e8b93f',.5)+el(58,20,3,3,'#e8b93f',.6),
+crystal:()=>C('M14 98L6 62 20 44 32 62 32 98z','#8ff0e0','#3aa8a8',-5,0)+C('M30 98L26 26 50-8 74 26 70 98z','#c3a4ff','#7a58d0',-14,0)+C('M66 98L70 56 84 38 96 60 88 98z','#ff9ed8','#c4559a',-6,0)+line('M44 22L50 10M42 34V70','#fff',5)})[k](),
 wreck:()=>C('M2 60L22 92H84L98 48 76 58 24 62z','#a5714a','#6b4128',-4,-8)+line('M12 72L92 64M20 84L88 78','#5a3420',2.4)+L('M50 60V4','#8a5a3a',4)+C('M53 8Q84 18 80 44L66 38 53 46z','#f3ead2','#c5b48c',-4,-3)+C(oval(36,75,4,4),INK,INK)+C(oval(60,72,4,4),INK,INK)
 };
 let seed=77;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
 const near=(px,py,[ax,ay],[bx,by])=>{const dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/(dx*dx+dy*dy)));return Math.hypot(px-ax-t*dx,py-ay-t*dy)};
 const clear=(x,y,g)=>roads.every(([a,b])=>near(x,y,places[a],places[b])>g);
-const things=[{k:'house:',x:1500,y:960,s:190,r:70},{k:'wreck:',x:2010,y:1700,s:230,r:75}];
-const drop=(k,x,y)=>{if(x<60||y<80||x>W-60||y>H-40||!clear(x,y,75)||things.some(t=>Math.hypot(t.x-x,t.y-y)<(t.s>150?150:62)))return;const s=70+rnd()*50;things.push({k,x,y,s,r:/kelp|anem/.test(k)?0:s*.3})};
-for(const p of Object.values(places))for(let i=0;i<34;i++){const a=rnd()*6.283,d=p[2]*(.62+rnd()*.42);drop(p[6][i%p[6].length],p[0]+Math.cos(a)*d,p[1]+Math.sin(a)*d*.9)}
-for(let i=0;i<190;i++)drop(['rock:#7fa9b8','kelp:#3fae8a','coral:#ff9d8a','coral:#ffd27a','anem:#f6b8ff'][i%5],rnd()*W,rnd()*H);
-const shells=[];while(shells.length<40){const x=120+rnd()*(W-240),y=140+rnd()*(H-240);if(things.every(t=>Math.hypot(t.x-x,t.y-y)>70)&&shells.every(t=>Math.hypot(t[0]-x,t[1]-y)>170))shells.push([x,y])}
-// the arcade goes in last, so every shell and plant stays where players remember it
-const booth={k:'arcade:',x:1660,y:1190,s:190,r:62};
-for(let i=things.length-1;i>=0;i--)if(Math.hypot(things[i].x-booth.x,things[i].y-booth.y)<125)things.splice(i,1);
+// the nearest free spot of open water: off the sand paths, away from islands and from each other
+const taken=[];
+function settle(x,y,gap,apart){
+ for(let i=0;i<900;i++){const a=i*2.4,d=i*9,px=x+Math.cos(a)*d,py=y+Math.sin(a)*d;
+  if(px>300&&py>450&&px<W-300&&py<H-250&&clear(px,py,gap)&&Object.values(places).every(p=>Math.hypot(p[0]-px,p[1]-py)>p[2]*1.25+gap)&&taken.every(t=>Math.hypot(t[0]-px,t[1]-py)>apart)){taken.push([px,py]);return [Math.round(px),Math.round(py)]}}
+ return [Math.round(x),Math.round(y)];
+}
+const things=[{k:'house:',x:HX,y:HY-160,s:230,r:84},{k:'wreck:',x:HX+1500,y:HY+1500,s:300,r:98}];
+for(const [k,m] of Object.entries(marks)){[m[1],m[2]]=settle(m[1],m[2],210,900);things.push({k:'mark:'+k,x:m[1],y:m[2],s:430,r:135})}
+const chests=range(30).map(i=>settle(900+(i%6+.15+rnd()*.7)*(W-1800)/6,900+(Math.floor(i/6)+.15+rnd()*.7)*(H-1800)/5,110,520));
+for(const [x,y] of chests)things.push({k:'chest:',x,y,s:112,r:34,chest:1});
+// which part of the sea is this? The edges wander, so the areas do not look cut out with scissors
+const wander=(x,y)=>[x+Math.sin(y/620)*330+Math.sin(y/210+x/900)*110,y+Math.sin(x/700)*330+Math.sin(x/240)*90];
+const zoneAt=(x,y)=>{const [u,v]=wander(x,y);let b=0,m=1e9;zones.forEach((z,i)=>{const d=Math.hypot(z[1]-u,z[2]-v);if(d<m){m=d;b=i}});return b};
+const drop=(k,x,y)=>{if(x<60||y<80||x>W-60||y>H-40||!clear(x,y,75)||things.some(t=>Math.hypot(t.x-x,t.y-y)<(t.s>300?270:t.s>150?170:62)))return;const s=70+rnd()*50;things.push({k,x,y,s,r:/kelp|anem/.test(k)?0:s*.3})};
+for(const p of Object.values(places))for(let i=0;i<46;i++){const a=rnd()*6.283,d=p[2]*(.62+rnd()*.42);drop(p[6][i%p[6].length],p[0]+Math.cos(a)*d,p[1]+Math.sin(a)*d*.9)}
+// plants and rocks grow in clumps, with open water in between
+for(let i=0;i<620;i++){const x=rnd()*W,y=rnd()*H,z=zones[zoneAt(x,y)],n=2+Math.floor(rnd()*5);for(let j=0;j<n;j++)drop(z[4][Math.floor(rnd()*z[4].length)],x+(rnd()-.5)*420,y+(rnd()-.5)*340)}
+const shells=[];while(shells.length<40){const x=120+rnd()*(W-240),y=140+rnd()*(H-240);if(things.every(t=>Math.hypot(t.x-x,t.y-y)>70+t.r)&&shells.every(t=>Math.hypot(t[0]-x,t[1]-y)>900))shells.push([x,y])}
+const booth={k:'arcade:',x:HX+215,y:HY+150,s:220,r:72};
+for(let i=things.length-1;i>=0;i--)if(Math.hypot(things[i].x-booth.x,things[i].y-booth.y)<150)things.splice(i,1);
 things.push(booth);
 const blobs=Object.entries(places).map(([k,p])=>{const q=new Path2D(),n=9,r=range(n).map(()=>p[2]*(.95+rnd()*.25)),pt=i=>{const a=(i%n)/n*6.283;return [p[0]+Math.cos(a)*r[i%n],p[1]+Math.sin(a)*r[i%n]*.92]},mid=i=>{const a=pt(i),b=pt(i+1);return [(a[0]+b[0])/2,(a[1]+b[1])/2]};q.moveTo(...mid(0));for(let i=1;i<=n;i++)q.quadraticCurveTo(...pt(i),...mid(i));return {q,p,k}});
-const specks=range(530).map(()=>[rnd()*W,rnd()*H,6+rnd()*14]);
+const specks=range(6500).map(()=>[rnd()*W,rnd()*H,6+rnd()*14]);
+// the sea floor is one small picture, stretched, so all the colors melt into each other
+const floor=document.createElement('canvas');floor.width=W/50;floor.height=H/50;
+{const c=floor.getContext('2d'),im=c.createImageData(floor.width,floor.height);
+ for(let y=0,i=0;y<floor.height;y++)for(let x=0;x<floor.width;x++,i+=4){const [u,v]=wander(x*50+25,y*50+25);let t=0,q=[0,0,0];for(const z of zones){const d=((z[1]-u)**2+(z[2]-v)**2)/1e6+.01,w=1/d**5;t+=w;for(let j=0;j<3;j++)q[j]+=z[3][j]*w}for(let j=0;j<3;j++)im.data[i+j]=q[j]/t;im.data[i+3]=255}
+ c.putImageData(im,0,0)}
+// little shoals that swim round and round, just to look at
+const shoals=range(70).map(i=>({x:rnd()*W,y:rnd()*H,r:120+rnd()*200,n:5+Math.floor(rnd()*6),v:(rnd()<.5?-1:1)*(.18+rnd()*.2),c:['#ffd23f','#ff8a5c','#7fe9ff','#ff8fc0','#c9f06a'][i%5]}));
 
 // pictures are turned into small canvases once, so drawing them is quick
 const cache={};
-function stamp(key,make){
+function stamp(key,make,z=288){
  if(cache[key])return cache[key];
- const c=document.createElement('canvas');c.width=c.height=288;cache[key]=c;
- const im=new Image();im.onload=()=>c.getContext('2d').drawImage(im,0,0,288,288);
- im.src='data:image/svg+xml,'+encodeURIComponent(make().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="288" height="288" '));
+ const c=document.createElement('canvas');c.width=c.height=z;cache[key]=c;
+ const im=new Image();im.onload=()=>c.getContext('2d').drawImage(im,0,0,z,z);
+ im.src='data:image/svg+xml,'+encodeURIComponent(make().replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="'+z+'" height="'+z+'" '));
  return c;
 }
-const sprite=k=>stamp('m'+k,()=>pic(k)),prop=k=>stamp(k,()=>{const [t,c]=k.split(':');return svg(scenery[t](c),'-6 -12 112 112')});
+const sprite=k=>stamp('m'+k,()=>pic(k)),prop=k=>stamp(k,()=>{const [t,c]=k.split(':');return svg(scenery[t](c),'-6 -12 112 112')},k.startsWith('mark')?720:288);
 
 const cv=$('reef'),cx=cv.getContext('2d'),mini=$('mini'),mx=mini.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const me={x:1500,y:1130,left:false,go:null,stuck:0},keys=new Set();
+const me={x:HX,y:HY+70,left:false,go:null,stuck:0,pace:300,zone:-1},keys=new Set();
 let trail=[],puffs=[],place='',dark=0,skip=null,close=null,last=0,held=null,saveAt=0,view={s:1,x:0,y:0};
 const wild=[...range(TOP+1).map(String),'boss'].map((k,i)=>({k,x:places[k][0],y:places[k][1],a:i,left:true}));
 const mastered=k=>k==='boss'?S.boss>0:k!=='home'&&!!S.found[k];
@@ -1238,14 +1294,20 @@ function explore(){
  S.fight=null;save();
  if(!left()&&!S.woke)return wake();
  clearTimeout(timer);clearTimeout(hitT);G=null;keys.clear();held=null;me.go=null;close=undefined;
- [me.x,me.y]=S.pos||[1500,1130];
+ chestNow=null;$('chestbox').hidden=$('atlas').hidden=true;me.zone=-1;
+ [me.x,me.y]=S.at||[HX,HY+70];
+ // islands beaten on the old, smaller map count as visited
+ for(const k of ['home',...Object.keys(S.found),...(S.boss?['boss']:[])]){if(!S.went[k]){S.went[k]=1;look(places[k][0],places[k][1])}}look(me.x,me.y);
  trail=range(80).map(i=>[me.x+(me.left?1:-1)*i*4,me.y]);show('world');place='';tellQuest();tellShells();last=performance.now();requestAnimationFrame(tick);
 }
+// remember every square of the map close to a spot
+const saw=(i,j)=>((S.seen[j]||0)>>>i)&1;
+function look(x,y){for(let j=0;j<FY;j++)for(let i=0;i<FX;i++)if(!saw(i,j)&&Math.hypot(i*500+250-x,j*500+250-y)<950){while(S.seen.length<FY)S.seen.push(0);S.seen[j]=(S.seen[j]|(1<<i))>>>0}}
 const tellShells=()=>{$('sh').textContent=`${beaten()} of 13 islands, ${count(purse())} to spend`};
 function tellQuest(){levels();const q=quest();$('quest').textContent=q===null?'You are the reef champion! Swim anywhere you like.':q==='boss'?'Your team is ready. Now find the Kraken!':`Follow the arrow to ${places[q][3]}: ${q} times table`}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('on');void $('toast').offsetWidth;$('toast').classList.add('on')}
-const keep=()=>{S.pos=[Math.round(me.x),Math.round(me.y)];save()};
-function fight(k){if(k==='arcade'){if(RULE.arcade==='off'){toast('The arcade is closed right now');return}keep();arcade();return}if(k==='boss'&&left()){toast(`Beat ${left()} more ${left()===1?'table':'tables'} to wake the Kraken`);return}skip=k;keep();k==='boss'?start('mix'):start('table',+k)}
+const keep=()=>{S.at=[Math.round(me.x),Math.round(me.y)];save()};
+function fight(k){if(k.startsWith('chest'))return openChest(+k.slice(5));if(k==='arcade'){if(RULE.arcade==='off'){toast('The arcade is closed right now');return}keep();arcade();return}if(k==='boss'&&left()){toast(`Beat ${left()} more ${left()===1?'table':'tables'} to wake the Kraken`);return}skip=k;keep();k==='boss'?start('mix'):start('table',+k)}
 
 // gold shells keep popping up on screen; the 40 pink ones stay put and also add health
 let loose=[],nextShell=0;
@@ -1263,14 +1325,15 @@ function step(dt,t){
  let dx=(keys.has('r')?1:0)-(keys.has('l')?1:0),dy=(keys.has('d')?1:0)-(keys.has('u')?1:0);
  if(dx||dy)me.go=null;
  else{if(held)me.go=[view.x+held[0]/view.s,view.y+held[1]/view.s];if(me.go){dx=me.go[0]-me.x;dy=me.go[1]-me.y;if(Math.hypot(dx,dy)<12){me.go=null;dx=dy=0}}}
- const len=Math.hypot(dx,dy),ox=me.x,oy=me.y;
+ // slow and steady near islands, fast in open water
+ const len=Math.hypot(dx,dy),ox=me.x,oy=me.y,inOpen=!Object.values(places).some(p=>Math.hypot(me.x-p[0],me.y-p[1])<p[2]+120);if(!len)me.pace=300;
  if(len){
-  me.x+=dx/len*290*dt;me.y+=dy/len*290*dt;if(Math.abs(dx)>4||!me.go)if(dx)me.left=dx<0;
+  me.pace+=((inOpen?640:310)-me.pace)*Math.min(1,dt*(inOpen?1.1:5));const far=me.go?Math.min(me.pace*dt,len):me.pace*dt;me.x+=dx/len*far;me.y+=dy/len*far;if(Math.abs(dx)>4||!me.go)if(dx)me.left=dx<0;
   for(const o of things)if(o.r){const ex=me.x-o.x,ey=(me.y-o.y)*1.3,d=Math.hypot(ex,ey)||1,m=o.r+26;if(d<m){me.x=o.x+ex/d*m;me.y=o.y+ey/d*m/1.3}}
   me.x=Math.max(50,Math.min(W-50,me.x));me.y=Math.max(70,Math.min(H-40,me.y));
   const moved=Math.hypot(me.x-ox,me.y-oy);
   if(moved<60*dt&&me.go){me.stuck+=dt;if(me.stuck>.4){me.go=null;me.stuck=0}}else me.stuck=0;
-  if(moved>0){trail.unshift([me.x,me.y]);trail.length=Math.min(trail.length,140);if(Math.random()<dt*7)puffs.push([me.x+(me.left?40:-40),me.y-30,4+R(7),1])}
+  if(moved>0){trail.unshift([me.x,me.y]);trail.length=Math.min(trail.length,140);if(moved>7)trail.splice(1,0,[(me.x+ox)/2,(me.y+oy)/2]);if(Math.random()<dt*7)puffs.push([me.x+(me.left?40:-40),me.y-30,4+R(7),1])}
   if(t>saveAt){saveAt=t+3000;keep()}
  }
  puffs=puffs.filter(p=>(p[1]-=40*dt,(p[3]-=dt*.9)>0));
@@ -1283,13 +1346,17 @@ function step(dt,t){
   if(d<(w.k==='boss'?190:150))c=w.k;
  }
  if(c===null&&Math.hypot(me.x-booth.x,me.y-booth.y)<150)c='arcade';
- if(c!==close){close=c;$('act').hidden=c===null;if(c!==null)$('act').textContent=c==='arcade'?RULE.arcade==='off'?'Arcade closed':'Shell Arcade':c==='boss'?left()?'It is asleep':'Battle the Kraken':S.found[c]?`Rematch ${who(c)[0]}`:`Battle ${who(c)[0]}`}
+ if(c===null){const i=chests.findIndex(([x,y],i)=>!S.chests.includes(i)&&Math.hypot(me.x-x,me.y-y)<125);if(i>=0)c='chest'+i}
+ if(c!==close){close=c;$('act').hidden=c===null;if(c!==null)$('act').textContent=c.startsWith('chest')?'Open the chest':c==='arcade'?RULE.arcade==='off'?'Arcade closed':'Shell Arcade':c==='boss'?left()?'It is asleep':'Battle the Kraken':S.found[c]?`Rematch ${who(c)[0]}`:`Battle ${who(c)[0]}`}
  shells.forEach(([x,y],i)=>{if(!S.shells.includes(i)&&Math.hypot(me.x-x,me.y-y)<52){S.shells.push(i);save();tellShells();beep([880,1175]);if(S.shells.length%10===0)toast('10 pink shells! Your partner gets 10 more health.')}});
  spawnShell(t);
  loose=loose.filter(q=>{const d=Math.hypot(me.x-q.x,me.y-q.y);if(d<56){S.earned++;save();tellShells();beep([990,1320]);return false}return d<1300});
+ look(me.x,me.y);
+ for(const [k,m] of Object.entries(marks))if(!S.marks[k]&&Math.hypot(me.x-m[1],me.y-m[2])<360){S.marks[k]=1;S.earned+=10;keep();tellShells();beep([523,659,784,1047]);toast(`You found the ${m[0]}! 10 shells`);me.zone=zoneAt(me.x,me.y)}
  const here=Object.entries(places).find(([,p])=>Math.hypot(me.x-p[0],me.y-p[1])<p[2])?.[0]||'';
- if(here&&here!==place)toast(places[here][3]+(mastered(here)?': mastered!':''));if(here)place=here;
- dark+=((here==='9'||here==='boss'?1:0)-dark)*Math.min(1,dt*2);
+ if(here&&here!==place)toast(places[here][3]+(mastered(here)?': mastered!':''));if(here){if(!S.went[here]){S.went[here]=1;save()}place=here}
+ const zn=zoneAt(me.x,me.y);if(!here&&zn!==me.zone){me.zone=zn;place='';toast(zones[zn][0])}
+ dark+=((here==='9'||here==='boss'?1:!here&&zones[zn][5]?.6:0)-dark)*Math.min(1,dt*2);
 }
 function draw2(img,x,y,s,left,bob=0,al=1){cx.save();cx.globalAlpha=al;cx.translate(x,y+bob);if(left)cx.scale(-1,1);cx.drawImage(img,-s/2,-s*.9,s,s);cx.restore()}
 const shadow=(x,y,r)=>{cx.fillStyle='#1420402b';cx.beginPath();cx.ellipse(x,y+6,r,r*.32,0,0,7);cx.fill()};
@@ -1301,13 +1368,15 @@ function paint(t){
  view={s,x:X,y:Y};const see=(x,y,m)=>x>X-m&&x<X+vw+m&&y>Y-m&&y<Y+vh+m,bob=(i,a=5)=>calm?0:Math.sin(t/420+i)*a;
  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#17255a';cx.fillRect(0,0,w,h);
  cx.setTransform(dpr*s,0,0,dpr*s,-X*s*dpr,-Y*s*dpr);
- cx.fillStyle='#4fbcc6';cx.fillRect(0,0,W,H);
- cx.lineCap='round';cx.lineWidth=5;cx.strokeStyle='#6fd0d4';
+ {const x=Math.max(0,X),y=Math.max(0,Y),a=Math.min(W,X+vw)-x,b=Math.min(H,Y+vh)-y;cx.imageSmoothingEnabled=true;cx.drawImage(floor,x/50,y/50,a/50,b/50,x,y,a,b)}
+ cx.lineCap='round';cx.lineWidth=5;cx.strokeStyle='#ffffff42';
  for(const [x,y,l] of specks)if(see(x,y,30)){cx.beginPath();cx.arc(x,y,l,3.6,5.8);cx.stroke()}
- for(const [c,lw] of [['#d5c795',96],['#f3e3b3',80]]){cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();for(const [a,b] of roads){cx.moveTo(places[a][0],places[a][1]);cx.lineTo(places[b][0],places[b][1])}cx.stroke()}
+ for(const [c,lw] of [['#d5c795',112],['#f3e3b3',94]]){cx.strokeStyle=c;cx.lineWidth=lw;cx.beginPath();for(const [a,b] of roads){cx.moveTo(places[a][0],places[a][1]);cx.lineTo(places[b][0],places[b][1])}cx.stroke()}
  for(const {q,p,k} of blobs)if(see(p[0],p[1],p[2]*1.4)){cx.save();cx.translate(0,12);cx.fillStyle=p[5];cx.fill(q);cx.restore();const won=mastered(k);if(won){cx.lineJoin='round';cx.strokeStyle='#ffe27a66';cx.lineWidth=52;cx.stroke(q)}cx.fillStyle=p[4];cx.fill(q);if(won){cx.strokeStyle='#ffc62e';cx.lineWidth=13;cx.stroke(q)}}
+ for(const h of shoals)if(see(h.x,h.y,h.r+40))for(let i=0;i<h.n;i++){const a=(calm?0:t/1000*h.v)+i*.26,q=h.r*(.8+(i%3)*.14),x=h.x+Math.cos(a)*q,y=h.y+Math.sin(a)*q*.7;cx.save();cx.translate(x,y);cx.rotate(Math.atan2(Math.cos(a)*.7,-Math.sin(a))+(h.v<0?Math.PI:0));cx.fillStyle=h.c;cx.strokeStyle='#24304a99';cx.lineWidth=2.500;cx.beginPath();cx.moveTo(15,0);cx.quadraticCurveTo(2,-12,-9,0);cx.lineTo(-18,-8);cx.lineTo(-18,8);cx.lineTo(-9,0);cx.quadraticCurveTo(2,12,15,0);cx.fill();cx.stroke();cx.restore()}
  const list=[];
- for(const o of things)if(see(o.x,o.y,o.s))list.push([o.y,()=>{shadow(o.x,o.y-4,o.s*.3);draw2(prop(o.k),o.x,o.y,o.s,false)}]);
+ for(const o of things)if(see(o.x,o.y,o.s)&&!o.chest)list.push([o.y,()=>{shadow(o.x,o.y-4,o.s*.3);draw2(prop(o.k),o.x,o.y,o.s,false)}]);
+ chests.forEach(([x,y],i)=>{if(see(x,y,120))list.push([y,()=>{const o=S.chests.includes(i);shadow(x,y-2,38);draw2(prop(o?'chest:open':'chest:'),x,y,112,false,o?0:bob(i,2))}])});
  for(const [k,p] of Object.entries(places))if(mastered(k)){const x=p[0]-p[2]*.5,y=p[1]-p[2]*.42;if(see(x,y,170))list.push([y,()=>{shadow(x-14,y-4,26);draw2(prop('flag:'),x,y,138,false);pill(S.ace[k]?'Advanced':'Mastered',x+4,y+22,S.ace[k]?'#ff8f7d':'#ffd35c',INK)}])}
  shells.forEach(([x,y],i)=>{if(!S.shells.includes(i)&&see(x,y,50))list.push([y,()=>{shadow(x,y,16);draw2(prop('shell:'),x,y,44,false,bob(i,3))}])});
  loose.forEach((q,i)=>{if(see(q.x,q.y,50))list.push([q.y,()=>{const z=calm?1:Math.min(1,Math.max(.05,(t-q.t)/220));shadow(q.x,q.y,16*z);draw2(prop('shell:gold'),q.x,q.y,46*z,false,bob(q.x,3))}])});
@@ -1331,14 +1400,62 @@ function paint(t){
  }
  const q=quest();if(q!==null){const p=places[q],a=Math.atan2(p[1]-me.y,p[0]-me.x);if(Math.hypot(p[0]-me.x,p[1]-me.y)>230){cx.save();cx.translate(me.x+Math.cos(a)*108,me.y-50+Math.sin(a)*108);cx.rotate(a);cx.fillStyle='#ff5a4e';cx.strokeStyle='#fff';cx.lineWidth=5;cx.lineJoin='round';cx.beginPath();cx.moveTo(24,0);cx.lineTo(-12,-18);cx.lineTo(-4,0);cx.lineTo(-12,18);cx.closePath();cx.stroke();cx.fill();cx.restore()}}
  // little map
- const k=mini.width/W;mx.setTransform(k,0,0,k,0,0);mx.fillStyle='#2f9fb0';mx.fillRect(0,0,W,H);for(const b of blobs){mx.fillStyle=mastered(b.k)?'#ffd35c':b.p[4];mx.fill(b.q);if(mastered(b.k)){mx.strokeStyle='#fff';mx.lineWidth=26;mx.stroke(b.q)}}
- for(const a of wild){if(mastered(a.k)){const [x,y]=places[a.k];mx.strokeStyle='#7a4a00';mx.lineWidth=44;mx.lineCap=mx.lineJoin='round';mx.beginPath();mx.moveTo(x-75,y);mx.lineTo(x-20,y+60);mx.lineTo(x+85,y-65);mx.stroke();continue}mx.fillStyle=a.k==='boss'?'#ff2b5d':'#fff';mx.strokeStyle=INK;mx.lineWidth=18;mx.beginPath();mx.arc(places[a.k][0],places[a.k][1],62,0,7);mx.stroke();mx.fill()}
- mx.fillStyle='#ff5a4e';mx.strokeStyle='#fff';mx.lineWidth=36;mx.beginPath();mx.arc(me.x,me.y,72,0,7);mx.stroke();mx.fill();
+ const k=mini.width/5200,mw=5200,mh=mini.height/k,ax=Math.max(0,Math.min(W-mw,me.x-mw/2)),ay=Math.max(0,Math.min(H-mh,me.y-mh/2));
+ mx.setTransform(k,0,0,k,-ax*k,-ay*k);chart2(mx,1,ax,ay,mw,mh);
 }
-function tick(t){if($('world').hidden)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(step(dt,t))return;paint(t);requestAnimationFrame(tick)}
+// draws the sea with its islands and finds; z makes the marks bigger on the full map
+function chart2(c,z,x,y,w,h){
+ c.imageSmoothingEnabled=true;c.drawImage(floor,x/50,y/50,w/50,h/50,x,y,w,h);c.lineCap=c.lineJoin='round';
+ c.strokeStyle='#f3e3b3aa';c.lineWidth=50*z;c.beginPath();for(const [a,b] of roads){c.moveTo(places[a][0],places[a][1]);c.lineTo(places[b][0],places[b][1])}c.stroke();
+ for(const b of blobs){const won=mastered(b.k);c.fillStyle=won?'#ffd35c':b.p[4];c.fill(b.q);c.strokeStyle=won?'#fff':'#24304a66';c.lineWidth=26*z;c.stroke(b.q)}
+ for(const {k} of wild){const [px,py]=places[k];if(mastered(k)){c.strokeStyle='#7a4a00';c.lineWidth=60*z;c.beginPath();c.moveTo(px-105,py);c.lineTo(px-28,py+84);c.lineTo(px+119,py-91);c.stroke()}else{c.fillStyle=k==='boss'?'#ff2b5d':'#fff';c.strokeStyle=INK;c.lineWidth=26*z;c.beginPath();c.arc(px,py,86,0,7);c.stroke();c.fill()}}
+ chests.forEach(([px,py],i)=>{if(S.chests.includes(i)||!saw(Math.floor(px/500),Math.floor(py/500)))return;c.fillStyle='#b4733a';c.strokeStyle='#fff';c.lineWidth=30*z;c.beginPath();c.rect(px-62*z,py-46*z,124*z,92*z);c.stroke();c.fill()});
+ for(const [k,m] of Object.entries(marks))if(S.marks[k])c.drawImage(prop('mark:'+k),m[1]-210*z,m[2]-330*z,420*z,420*z);
+ c.fillStyle='#ff5a4e';c.strokeStyle='#fff';c.lineWidth=50*z;c.beginPath();c.arc(me.x,me.y,98*z,0,7);c.stroke();c.fill();
+}
+
+/* the big map: shows where you have been, and swims you back to any place you have visited */
+const spots=()=>[...Object.keys(places).filter(k=>S.went[k]).map(k=>({k,n:places[k][3],x:places[k][0],y:places[k][1],go:[places[k][0],places[k][1]+(k==='home'?70:260)]})),...Object.keys(marks).filter(k=>S.marks[k]).map(k=>({k,n:marks[k][0],x:marks[k][1],y:marks[k][2],go:[marks[k][1],marks[k][2]+230]}))];
+function openAtlas(){
+ if($('world').hidden||chestNow)return;held=me.go=null;keys.clear();$('atlas').hidden=false;drawAtlas();
+ let n=0;for(let j=0;j<FY;j++)for(let i=0;i<FX;i++)n+=saw(i,j);
+ $('acount').textContent=`Explored: ${Math.floor(n/FX/FY*100)}%. Landmarks: ${Object.keys(S.marks).length} of ${Object.keys(marks).length}. Chests: ${S.chests.length} of ${chests.length}.`;
+ $('agos').innerHTML=spots().map(p=>`<button data-go="${p.k}">${p.n}</button>`).join('');$('ashut').focus({preventScroll:true});
+}
+function drawAtlas(){
+ const c=$('amap'),g=c.getContext('2d'),k=c.width/W;g.setTransform(k,0,0,k,0,0);chart2(g,1.500,0,0,W,H);
+ // cover what nobody has seen yet, with soft edges
+ const f=document.createElement('canvas');f.width=FX;f.height=FY;const q=f.getContext('2d');q.fillStyle='#142050';for(let j=0;j<FY;j++)for(let i=0;i<FX;i++)if(!saw(i,j))q.fillRect(i,j,1,1);
+ g.drawImage(f,0,0,W,H);
+ const next=quest();if(next!==null){const p=places[next];g.strokeStyle='#ff5a4e';g.lineWidth=70;g.beginPath();g.arc(p[0],p[1],480,0,7);g.stroke()}
+}
+function shutAtlas(){$('atlas').hidden=true;$('openMap').blur()}
+function travel(k){
+ const p=spots().find(p=>p.k===k);if(!p)return;shutAtlas();[me.x,me.y]=p.go;me.go=held=null;me.zone=zoneAt(me.x,me.y);skip=k;loose=[];
+ trail=range(80).map(i=>[me.x-i*4,me.y]);look(me.x,me.y);keep();place=k;toast(p.n);beep([440,554,659,880]);
+}
+$('openMap').onclick=()=>openAtlas();$('ashut').onclick=()=>shutAtlas();
+$('agos').onclick=e=>{const k=e.target.dataset.go;if(k)travel(k)};
+$('amap').onclick=e=>{const b=$('amap').getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W,y=(e.clientY-b.top)/b.height*H,p=spots().map(p=>[Math.hypot(p.x-x,p.y-y),p.k]).sort((a,b)=>a[0]-b[0])[0];if(p&&p[0]<900)travel(p[1])};
+
+/* treasure chests: each one opens with a times table fact, and never locks you out */
+let chestNow=null;
+function openChest(i,note=''){
+ if(S.chests.includes(i)||!chests[i])return;held=me.go=null;keys.clear();const [a,b]=flip(...slowest()[R(12)].f);chestNow={i,a,b,wait:false};
+ $('chestbox').hidden=false;$('cq').textContent=`${a} × ${b}`;$('cn').textContent=note||'Answer to open the chest.';$('cp').innerHTML=duoPicks(a,b).map(v=>`<button class="num" data-v="${v}">${v}</button>`).join('');$('cp').firstChild.focus({preventScroll:true});
+}
+$('cp').onclick=e=>{
+ const v=e.target.dataset.v,c=chestNow;if(v===undefined||!c||c.wait)return;
+ if(+v===c.a*c.b){S.chests.push(c.i);S.earned+=5;S.xp++;S.pp++;chestNow=null;$('chestbox').hidden=true;close=undefined;keep();tellShells();beep([523,659,784,1047]);toast(S.chests.length===chests.length?'You opened every chest!':'5 shells!')}
+ else{c.wait=true;beep([200,150],'triangle');$('cn').textContent=`${c.a} × ${c.b} = ${c.a*c.b}. Try another one!`;setTimeout(()=>{if(chestNow===c)openChest(c.i,'Here is a new one.')},2200)}
+};
+$('cshut').onclick=()=>{chestNow=null;$('chestbox').hidden=true};
+const paused=()=>!!chestNow||!$('atlas').hidden;
+addEventListener('keydown',e=>{if($('world').hidden||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='Escape'){if(chestNow)$('cshut').onclick();else shutAtlas()}else if(e.key.toLowerCase()==='m'&&!e.repeat){if($('atlas').hidden)openAtlas();else shutAtlas()}});
+function tick(t){if($('world').hidden)return;const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!paused()&&step(dt,t))return;paint(t);requestAnimationFrame(tick)}
 
 const dirs={ArrowLeft:'l',a:'l',A:'l',ArrowRight:'r',d:'r',D:'r',ArrowUp:'u',w:'u',W:'u',ArrowDown:'d',s:'d',S:'d'};
-addEventListener('keydown',e=>{if($('world').hidden||e.metaKey||e.ctrlKey||e.altKey)return;if(dirs[e.key]){if(!e.repeat)secretKeys(dirs[e.key]);e.preventDefault();keys.add(dirs[e.key])}else if((e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'&&close){e.preventDefault();fight(close)}});
+addEventListener('keydown',e=>{if($('world').hidden||paused()||e.metaKey||e.ctrlKey||e.altKey)return;if(dirs[e.key]){if(!e.repeat)secretKeys(dirs[e.key]);e.preventDefault();keys.add(dirs[e.key])}else if((e.key===' '||e.key==='Enter')&&e.target.tagName!=='BUTTON'&&close){e.preventDefault();fight(close)}});
 addEventListener('keyup',e=>{if(dirs[e.key])keys.delete(dirs[e.key])});
 addEventListener('blur',()=>{keys.clear();held=null});
 const at=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
@@ -1411,7 +1528,7 @@ function shellStorm(){
 function secretKeys(d){typed=[...typed,d].slice(-8);if(typed.join('')==='uuddlrlr'){typed=[];shellStorm()}}
 function poke(x,y){
  const k=wild.find(a=>a.k==='boss'),z={GIANT:2.3,TINY:.45}[codeName()]||1;
- const what=Math.hypot(x-me.x,y-me.y+62*z)<70*Math.max(.7,z)?'spin':Math.hypot(x-k.x,y-k.y+105)<140?'snore':Math.hypot(x-1500,y-880)<100?'house':'';
+ const what=Math.hypot(x-me.x,y-me.y+62*z)<70*Math.max(.7,z)?'spin':Math.hypot(x-k.x,y-k.y+105)<140?'snore':Math.hypot(x-HX,y-HY+255)<115?'house':'';
  if(!what)return;const done=fifth(what);if(done||pokes.n>1)me.go=held=null;if(!done)return;secret(what);
  if(what==='spin'){spinTill=performance.now()+900;toast('Wheee!');beep([523,659,784,1047])}
  if(what==='snore')toast(left()?'Zzz... five more minutes...':'Hey! That tickles!');
@@ -1701,7 +1818,10 @@ function unpack(t){
  o.best=int(d.best);o.xp=int(d.xp);o.boss=int(d.boss);o.mute=!!d.mute;o.since=int(d.since);o.teased=int(d.teased);o.woke=!!d.woke;o.adv=!!d.adv;o.duels=Number.isSafeInteger(d.duels)&&d.duels>0?Math.min(d.duels,99999):0;o.pp=int(d.pp);o.pt=Math.min(int(d.pt),passLevel(o.pp));if(/^\d+-\d+-\d+$/.test(d.day?.d))o.day={d:d.day.d,p:[0,1,2].map(i=>int(d.day.p?.[i],99)),k:[0,1,2].map(i=>d.day.k?.[i]?1:0)};for(const k of [...range(TOP+1),'boss'])if(d.ace?.[k])o.ace[k]=1;for(const k of Object.keys(eggs))if(d.eggs?.[k])o.eggs[k]=1;o.earned=int(d.earned);o.spent=int(d.spent);for(const k of Object.keys(games)){if(d.won?.[k])o.won[k]=1;if(d.top?.[k])o.top[k]=int(d.top[k],999999)}
  if(Array.isArray(d.shells))o.shells=[...new Set(d.shells.filter(i=>Number.isInteger(i)&&i>=0&&i<40))];
  if(Array.isArray(d.pace))o.pace=d.pace.slice(-24).map(v=>num(v,45));
- if(Array.isArray(d.pos))o.pos=[Math.max(50,num(d.pos[0],W-50)),Math.max(70,num(d.pos[1],H-40))];
+ if(Array.isArray(d.at))o.at=[Math.max(50,num(d.at[0],W-50)),Math.max(70,num(d.at[1],H-40))];
+ if(Array.isArray(d.seen))o.seen=range(FY).map(i=>num(d.seen[i],4294967295)>>>0);
+ for(const k in places)if(d.went?.[k])o.went[k]=1;for(const k in marks)if(d.marks?.[k])o.marks[k]=1;
+ if(Array.isArray(d.chests))o.chests=[...new Set(d.chests.filter(i=>Number.isInteger(i)&&i>=0&&i<30))];
  const l=d.look||{};o.look={hue:int(l.hue,360),hat:Object.hasOwn(hats,l.hat)&&owned(hats[l.hat][2],o)?l.hat:'none',eyes:Object.hasOwn(specs,l.eyes)&&owned(specs[l.eyes][2],o)?l.eyes:'none',trail:Object.hasOwn(trails,l.trail)&&owned(trailAt[l.trail],o)?l.trail:'bubbles',name:String(l.name||'').slice(0,12)};
  return o;
 }
@@ -1712,7 +1832,7 @@ $('loadCode').onclick=()=>{
  usesSlot(i);S=o;const ok=save();saves();$('code').value='';$('codeSay').textContent=ok?`Loaded into game ${i+1}.`:'Loaded, but this browser is not letting the game save.';
 };
 $('toSaves').onclick=()=>{saves();scrollTo(0,0)};$('fromSaves').onclick=()=>{home();scrollTo(0,0)};
-$('saveNow').onclick=()=>{S.pos=[Math.round(me.x),Math.round(me.y)];toast(save()?'Game saved!':'This browser is not letting the game save');$('saveNow').blur()};
+$('saveNow').onclick=()=>{S.at=[Math.round(me.x),Math.round(me.y)];toast(save()?'Game saved!':'This browser is not letting the game save');$('saveNow').blur()};
 
 /* ---------- story scenes ---------- */
 const hills=c=>`<svg class="bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62Q10 40 20 54Q28 34 38 58Q50 44 60 60Q72 38 82 54Q92 42 100 58V100H0z" fill="${c}" opacity=".5"/><path d="M0 80Q25 70 50 78T100 74V100H0z" fill="${c}"/></svg>`;
